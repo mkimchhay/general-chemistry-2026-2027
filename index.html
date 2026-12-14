@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEN108 General Chemistry — Module 1 | University of Puthisastra</title>
+  <!-- Tailwind CSS CDN for responsive academic layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            upNavy: '#1B365D',
+            upNavyDark: '#002D72',
+            upGold: '#C59B27',
+            upGoldBright: '#D4AF37',
+            upSurface: '#F8FAFC',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom academic styling, unit cancellation badges, and smooth transitions */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+
+    .unit-cancel {
+      position: relative;
+      display: inline-block;
+      color: #DC2626;
+      font-weight: 600;
+      padding: 0 2px;
+    }
+    .unit-cancel::after {
+      content: "";
+      position: absolute;
+      left: -1px;
+      right: -1px;
+      top: 52%;
+      height: 2px;
+      background-color: #DC2626;
+      transform: rotate(-16deg);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 antialiased">
+
+  <!-- TOP INSTITUTIONAL HEADER BAR -->
+  <header class="sticky top-0 z-40 bg-[#1B365D] text-white shadow-md border-b-4 border-[#C59B27]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Crest & Course Title -->
+      <div class="flex items-center gap-3">
+        <button id="mobileMenuBtn" onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg bg-[#002D72] hover:bg-blue-900 text-white focus:outline-none focus:ring-2 focus:ring-[#D4AF37]" aria-label="Toggle Navigation">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <!-- University of Puthisastra Shield SVG -->
+        <div class="w-10 h-10 rounded-xl bg-[#002D72] border-2 border-[#D4AF37] flex items-center justify-center shrink-0 shadow-inner">
+          <svg class="w-6 h-6 text-[#D4AF37]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 2.18l6 2.25v4.66c0 4.02-2.67 7.78-6 8.83-3.33-1.05-6-4.81-6-8.83V6.43l6-2.25z"/>
+            <path d="M11 7h2v4h4v2h-4v4h-2v-4H7v-2h4V7z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">University of Puthisastra &bull; Faculty of Pharmacy</span>
+            <span class="hidden sm:inline-block text-xs bg-[#002D72] text-blue-100 px-2 py-0.5 rounded-full border border-blue-400/30">AY 2026&ndash;2027</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-snug">GEN108 General Chemistry &mdash; Module 1</h1>
+        </div>
+      </div>
+
+      <!-- Live Progress Indicator -->
+      <div class="flex items-center gap-4 ml-auto">
+        <div class="text-right hidden sm:block">
+          <div class="text-xs text-blue-200 font-medium">Module Progress</div>
+          <div id="headerProgressText" class="text-sm font-bold text-[#D4AF37]">0% Complete</div>
+        </div>
+        <div class="w-28 sm:w-36 bg-[#002D72] rounded-full h-2.5 overflow-hidden border border-blue-400/30">
+          <div id="headerProgressBar" class="bg-gradient-to-r from-[#C59B27] to-[#D4AF37] h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex flex-col lg:flex-row relative">
+
+    <!-- MOBILE BACKDROP -->
+    <div id="sidebarBackdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+
+    <!-- LEFT PERSISTENT NAVIGATION SIDEBAR -->
+    <aside id="sidebarNav" class="fixed lg:sticky top-0 lg:top-[68px] left-0 z-30 h-screen lg:h-[calc(100vh-68px)] w-80 bg-white border-r border-slate-200 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out overflow-y-auto shrink-0 shadow-xl lg:shadow-none">
+      <div class="p-4 space-y-4">
+        <!-- Course Metadata Card -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+          <div class="text-xs font-semibold text-[#1B365D] uppercase tracking-wider">Instructor</div>
+          <div class="text-sm font-bold text-slate-900 mt-0.5">Mao Kim Chhay</div>
+          <div class="text-xs text-slate-600">Head of Basics Pharmaceutical Sciences</div>
+          <div class="mt-2.5 pt-2.5 border-t border-slate-200 flex items-center justify-between text-xs">
+            <span class="text-slate-500 font-medium">Passing Gate:</span>
+            <span class="font-bold text-[#1B365D] bg-amber-50 border border-amber-300 px-2 py-0.5 rounded-md">&ge; 80% (12/15)</span>
+          </div>
+        </div>
+
+        <!-- Navigation Menu Items -->
+        <nav aria-label="Course Modules" class="space-y-1.5" id="navMenuContainer">
+          <!-- Populated dynamically by JS -->
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Student Name & Reset Progress -->
+      <div class="p-4 border-t border-slate-200 bg-slate-50 space-y-3">
+        <div>
+          <label for="studentNameInput" class="block text-xs font-semibold text-slate-600 mb-1">Student Name (for Certificate)</label>
+          <input id="studentNameInput" type="text" placeholder="Enter your full name..." oninput="updateStudentName(this.value)" class="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#1B365D]" />
+        </div>
+        <button onclick="confirmResetModal()" class="w-full text-xs text-slate-500 hover:text-red-600 font-medium py-1.5 rounded-lg hover:bg-red-50 transition text-center">
+          Reset Module Progress
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT VIEWPORT -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+      <div id="mainContentArea" class="max-w-4xl mx-auto fade-in">
+        <!-- Dynamic View Injected Here -->
+      </div>
+    </main>
+  </div>
+
+  <!-- CUSTOM MODAL FOR RESET CONFIRMATION (NO window.confirm) -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-lg font-bold text-[#1B365D]">Reset All Course Progress?</h3>
+      <p class="text-sm text-slate-600 mt-2">This will clear your completed lesson checkmarks, self-check answers, Final Exam score, and lock Module 2 again.</p>
+      <div class="mt-5 flex justify-end gap-3">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Cancel</button>
+        <button onclick="executeResetProgress()" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-red-600 hover:bg-red-700 transition">Yes, Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       STATE MANAGEMENT & PERSISTENCE (WITH SAFE SANDBOX FALLBACK)
+       ========================================================================= */
+    const STORAGE_KEY = 'up_gen108_mod1_state_v1';
+
+    const defaultState = {
+      currentView: 'overview', // 'overview' | 'lesson1' | 'lesson2' | 'lesson3' | 'lesson4' | 'exam' | 'module2'
+      studentName: '',
+      lessonsRead: {
+        lesson1: false,
+        lesson2: false,
+        lesson3: false,
+        lesson4: false
+      },
+      selfCheckAnswers: {
+        // Format: { 'l1_q1': selectedIndex, ... }
+      },
+      examAnswers: {
+        // Format: { 'eq1': selectedIndex, ... }
+      },
+      examSubmitted: false,
+      examScore: 0,
+      examPercent: 0,
+      module2Unlocked: false
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...defaultState,
+            ...parsed,
+            lessonsRead: { ...defaultState.lessonsRead, ...(parsed.lessonsRead || {}) },
+            selfCheckAnswers: { ...(parsed.selfCheckAnswers || {}) },
+            examAnswers: { ...(parsed.examAnswers || {}) }
+          };
+        }
+      } catch (e) {
+        // Safe fallback in sandboxed iframe environments
+      }
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors if blocked
+      }
+    }
+
+    /* =========================================================================
+       SELF-CHECK QUESTIONS DATA (LESSONS 1–4)
+       ========================================================================= */
+    const selfChecks = {
+      lesson1: [
+        {
+          id: 'l1_q1',
+          type: 'Multiple Choice',
+          question: 'Which branch of chemistry focuses on energy, reaction rates, solubility, pH, and drug degradation kinetics to establish a medicine\'s shelf life?',
+          options: [
+            'Organic Chemistry',
+            'Physical Chemistry',
+            'Inorganic Chemistry',
+            'Biochemistry'
+          ],
+          correct: 1,
+          explanations: [
+            'Incorrect. Organic Chemistry focuses on carbon-based molecular structures and synthetic reactions (such as aspirin or penicillin synthesis), rather than thermodynamics and degradation rates.',
+            'Correct! Physical Chemistry investigates energy, rates, and equilibria of chemical systems—directly governing drug solubility, pH behavior, stability, and shelf-life kinetics.',
+            'Incorrect. Inorganic Chemistry deals with metals, mineral salts, and non-carbon-framework compounds like NaCl electrolytes and Mg(OH)₂ antacids.',
+            'Incorrect. Biochemistry studies chemical processes within living organisms, such as drug–receptor binding and hepatic drug metabolism.'
+          ]
+        },
+        {
+          id: 'l1_q2',
+          type: 'Multiple Choice',
+          question: 'Testing a batch of paracetamol tablets against European Pharmacopoeia (Ph. Eur.) standards to verify identity, assay, and purity belongs to which branch?',
+          options: [
+            'Analytical Chemistry',
+            'Pharmaceutical Chemistry',
+            'Physical Chemistry',
+            'Organic Chemistry'
+          ],
+          correct: 0,
+          explanations: [
+            'Correct! Analytical Chemistry is dedicated to identifying and quantifying the chemical components of a sample for pharmaceutical quality control (identity, assay, and purity testing).',
+            'Incorrect. Pharmaceutical Chemistry focuses on designing and optimizing bioactive molecules and studying structure–activity relationships (SAR).',
+            'Incorrect. Physical Chemistry focuses on reaction kinetics, equilibria, and thermodynamic properties rather than pharmacopoeial assay testing.',
+            'Incorrect. Organic Chemistry studies carbon-based compounds and their reactions, not the quantitative quality-control testing of finished batches.'
+          ]
+        },
+        {
+          id: 'l1_q3',
+          type: 'True / False',
+          question: 'True or False: Inorganic chemistry has no role in modern pharmacy because all therapeutic drugs are carbon-based organic molecules.',
+          options: [
+            'True — all clinically approved drugs contain a carbon framework.',
+            'False — inorganic compounds such as electrolytes (NaCl, KCl), antacids (Mg(OH)₂), iron salts, lithium carbonate, and cisplatin are essential medicines.'
+          ],
+          correct: 1,
+          explanations: [
+            'Incorrect. While most small-molecule drugs are organic, many life-saving pharmaceuticals are inorganic salts, minerals, or metal complexes.',
+            'Correct! Inorganic chemistry provides vital clinical therapies including intravenous electrolytes (NaCl, KCl), antacids like Mg(OH)₂, iron supplements for anaemia, lithium carbonate for bipolar disorder, and the platinum-based anticancer drug cisplatin.'
+          ]
+        },
+        {
+          id: 'l1_q4',
+          type: 'Multiple Choice',
+          question: 'Designing and optimizing bioactive molecules using structure–activity relationships (SAR) to improve an Active Pharmaceutical Ingredient (API) is the primary focus of:',
+          options: [
+            'Inorganic Chemistry',
+            'Analytical Chemistry',
+            'Pharmaceutical Chemistry',
+            'Physical Chemistry'
+          ],
+          correct: 2,
+          explanations: [
+            'Incorrect. Inorganic Chemistry focuses on non-carbon-framework elements, salts, and minerals.',
+            'Incorrect. Analytical Chemistry focuses on measuring and verifying what a sample contains.',
+            'Correct! Pharmaceutical (Medicinal) Chemistry applies structure–activity relationships (SAR) to discover, design, and optimize bioactive APIs for better potency and safety.',
+            'Incorrect. Physical Chemistry studies energy, reaction kinetics, and equilibria.'
+          ]
+        }
+      ],
+      lesson2: [
+        {
+          id: 'l2_q1',
+          type: 'Multiple Choice',
+          question: 'A clear cough syrup solution has uniform composition throughout and consists of a single liquid phase. How is it classified?',
+          options: [
+            'Pure compound',
+            'Homogeneous mixture',
+            'Heterogeneous mixture',
+            'Chemical element'
+          ],
+          correct: 1,
+          explanations: [
+            'Incorrect. A cough syrup contains multiple ingredients (API, sucrose, purified water, flavourings) in variable proportions, so it is not a single pure compound.',
+            'Correct! A clear cough syrup is a homogeneous mixture (a true solution) because the dissolved API and excipients are uniformly distributed in a single liquid phase.',
+            'Incorrect. A heterogeneous mixture has non-uniform composition with visible or distinct phases (such as an undissolved oral suspension).',
+            'Incorrect. An element consists of only one type of atom (e.g., Fe or O₂) and cannot be broken down chemically.'
+          ]
+        },
+        {
+          id: 'l2_q2',
+          type: 'Multiple Choice',
+          question: 'Crushing a paracetamol tablet into fine powder with a mortar and pestle before compounding is an example of a:',
+          options: [
+            'Chemical change, because new molecules are synthesized.',
+            'Physical change, because particle size changes while chemical identity (C₈H₉NO₂) remains unchanged.',
+            'Chemical property, because it measures flammability.',
+            'Phase transition from solid to gas.'
+          ],
+          correct: 1,
+          explanations: [
+            'Incorrect. Grinding a tablet does not break or form covalent bonds; no new chemical substance is produced.',
+            'Correct! Crushing alters only physical form and particle size. Every molecule of paracetamol (C₈H₉NO₂) retains its exact chemical identity.',
+            'Incorrect. Crushing is an observable physical process, not a chemical reactivity property.',
+            'Incorrect. The powder remains in the solid state; sublimation (solid to gas) does not occur.'
+          ]
+        },
+        {
+          id: 'l2_q3',
+          type: 'Multiple Choice',
+          question: 'An old bottle of aspirin tablets develops a strong vinegar odour due to the formation of acetic acid and salicylic acid. What type of change occurred?',
+          options: [
+            'Physical change (evaporation)',
+            'Chemical change (hydrolysis reaction)',
+            'Physical change (crystallization)',
+            'Homogeneous mixing'
+          ],
+          correct: 1,
+          explanations: [
+            'Incorrect. Evaporation is a physical state change and would not generate pungent acetic acid from odourless aspirin.',
+            'Correct! Aspirin (C₉H₈O₄) reacted with moisture (H₂O) via chemical hydrolysis to form two new substances: salicylic acid (C₇H₆O₃) and acetic acid (CH₃COOH, vinegar).',
+            'Incorrect. Crystallization rearranges molecules into a solid lattice without changing chemical structure.',
+            'Incorrect. Homogeneous mixing blends components physically without chemical decomposition.'
+          ]
+        },
+        {
+          id: 'l2_q4',
+          type: 'Multiple Choice',
+          question: 'In a tablet formulation, excipients like lactose (diluent), povidone (binder), and magnesium stearate (lubricant) are combined with the API. Therefore, a dispensed tablet is classified as a:',
+          options: [
+            'Pure substance (element)',
+            'Pure substance (compound)',
+            'Mixture (pharmaceutical formulation)',
+            'Gas-phase dosage form'
+          ],
+          correct: 2,
+          explanations: [
+            'Incorrect. Elements consist of a single type of atom, whereas a tablet contains multiple complex compounds.',
+            'Incorrect. While the isolated API alone is a pure compound, combining it with excipients creates a multi-component system.',
+            'Correct! Almost every dispensed medicine is a mixture (formulation) combining the pure Active Pharmaceutical Ingredient (API) with functional excipients.',
+            'Incorrect. Tablets are solid dosage forms with definite shape and volume.'
+          ]
+        }
+      ],
+      lesson3: [
+        {
+          id: 'l3_q1',
+          type: 'Multiple Choice',
+          question: 'Which of the following statements about SI units and accepted non-SI units is TRUE?',
+          options: [
+            'The litre (L) is an SI base unit, while degree Celsius (°C) is non-SI.',
+            'Degree Celsius (°C) is an SI derived unit with a special name, whereas the litre (L) is a non-SI unit accepted for use with the SI.',
+            'A temperature interval of 1 °C is equal to 273.15 K.',
+            'The gram (g) is the official SI base unit for mass.'
+          ],
+          correct: 1,
+          explanations: [
+            'Incorrect. It is the reverse: °C is an SI derived unit with a special name, while the litre (L = 1 dm³) is an accepted non-SI unit.',
+            'Correct! According to the BIPM SI Brochure, degree Celsius (°C) is an SI derived unit with a special name, and the litre (L) is accepted for use alongside the SI.',
+            'Incorrect. While 0 °C = 273.15 K on the temperature scale, a temperature difference (interval) of 1 °C equals exactly 1 K.',
+            'Incorrect. The kilogram (kg) is the SI base unit for mass, even though pharmacy commonly uses g and mg.'
+          ]
+        },
+        {
+          id: 'l3_q2',
+          type: 'Multiple Choice',
+          question: 'Which prescription order strictly follows ISMP medication-safety writing rules?',
+          options: [
+            '.5 mg digoxin PO once daily',
+            '5.0 mg warfarin PO once daily',
+            '125 µg levothyroxine PO once daily',
+            '0.25 mg digoxin PO once daily'
+          ],
+          correct: 3,
+          explanations: [
+            'Incorrect. ".5 mg" lacks a leading zero; if the decimal point is overlooked, it can be misread as "5 mg" (a 10-fold overdose).',
+            'Incorrect. "5.0 mg" uses a prohibited trailing zero; if the decimal point is missed, it can be misread as "50 mg" (a 10-fold overdose).',
+            'Incorrect. Using the Greek symbol "µg" is unsafe because a handwritten "µ" closely resembles "m", risking a 1,000-fold overdose (125 mg).',
+            'Correct! "0.25 mg digoxin" properly uses a leading zero before the decimal point, avoids trailing zeros, uses standard unit symbols, and leaves a space between number and unit.'
+          ]
+        },
+        {
+          id: 'l3_q3',
+          type: 'Multiple Choice',
+          question: 'Why does the Institute for Safe Medication Practices (ISMP) prohibit writing the symbol "µg" on prescriptions and medication labels?',
+          options: [
+            'Because microgram doses are no longer used in modern clinical pharmacy.',
+            'Because a handwritten Greek letter µ is easily misread as "m" (mg), risking a 1,000-fold overdose.',
+            'Because µg stands for milligram in the European Pharmacopoeia.',
+            'Because µg cannot be converted using dimensional analysis.'
+          ],
+          correct: 1,
+          explanations: [
+            'Incorrect. High-potency medications such as digoxin, fentanyl, and levothyroxine are routinely dosed in micrograms.',
+            'Correct! Handwritten "µg" is easily mistaken for "mg", resulting in a catastrophic 1,000-fold dosing error. Always write "mcg".',
+            'Incorrect. "mg" stands for milligram (10⁻³ g); microgram (10⁻⁶ g) must be written out as "mcg" in clinical practice.',
+            'Incorrect. Micrograms convert cleanly via 1 mg = 1,000 mcg; the rule exists strictly to prevent visual misinterpretation.'
+          ]
+        },
+        {
+          id: 'l3_q4',
+          type: 'Multiple Choice',
+          question: 'What factor does the SI prefix "nano" (n) represent, as used in therapeutic drug monitoring concentrations like ng/mL or nmol/L?',
+          options: [
+            '10⁻³',
+            '10⁻⁶',
+            '10⁻⁹',
+            '10⁻¹²'
+          ],
+          correct: 2,
+          explanations: [
+            'Incorrect. 10⁻³ is represented by the prefix "milli" (m), such as mg or mL.',
+            'Incorrect. 10⁻⁶ is represented by the prefix "micro" (µ / mcg).',
+            'Correct! "nano" (n) represents one-billionth, or 10⁻⁹ (e.g., 1 ng = 10⁻⁹ g).',
+            'Incorrect. 10⁻¹² is represented by the prefix "pico" (p), used in ultra-sensitive hormone assays (pg/mL).'
+          ]
+        }
+      ],
+      lesson4: [
+        {
+          id: 'l4_q1',
+          type: 'Calculation',
+          question: 'Convert 750 mg of paracetamol to grams (g) using dimensional analysis.',
+          options: [
+            '0.075 g',
+            '0.75 g',
+            '7.5 g',
+            '750,000 g'
+          ],
+          correct: 1,
+          explanations: [
+            'Incorrect. Dividing by 10,000 gives 0.075 g; remember 1 g = 1,000 mg (one prefix step of 10³).',
+            'Correct! 750 mg × (1 g / 1,000 mg) = 0.75 g. The unit mg cancels out, and moving from a smaller unit (mg) to a larger unit (g) makes the numerical value smaller.',
+            'Incorrect. Dividing by 100 instead of 1,000 yields 7.5 g.',
+            'Incorrect. You multiplied by 1,000 instead of dividing by 1,000; grams are larger than milligrams.'
+          ]
+        },
+        {
+          id: 'l4_q2',
+          type: 'Calculation',
+          question: 'Amoxicillin oral suspension is available as 250 mg/5 mL. What volume (in mL) is required to administer a single 500 mg dose?',
+          options: [
+            '2.5 mL',
+            '5 mL',
+            '10 mL',
+            '25 mL'
+          ],
+          correct: 2,
+          explanations: [
+            'Incorrect. 2.5 mL would only provide 125 mg of amoxicillin.',
+            'Incorrect. 5 mL provides 250 mg, which is half of the prescribed 500 mg dose.',
+            'Correct! 500 mg × (5 mL / 250 mg) = 10 mL. The unit mg cancels out, and since 500 mg is twice 250 mg, the volume is twice 5 mL = 10 mL.',
+            'Incorrect. Check your cancellation: 500 mg ÷ 250 mg = 2, then 2 × 5 mL = 10 mL (not 25 mL).'
+          ]
+        },
+        {
+          id: 'l4_q3',
+          type: 'Calculation',
+          question: 'Convert normal human body temperature (37 °C) to kelvin (K).',
+          options: [
+            '236.15 K',
+            '300.15 K',
+            '310.15 K',
+            '98.6 K'
+          ],
+          correct: 2,
+          explanations: [
+            'Incorrect. You subtracted 273.15 instead of adding it (T/K = t/°C + 273.15).',
+            'Incorrect. 27 + 273.15 = 300.15 K; for 37 °C, add 37 + 273.15.',
+            'Correct! Using T/K = t/°C + 273.15: 37 + 273.15 = 310.15 K.',
+            'Incorrect. 98.6 is body temperature in degrees Fahrenheit (°F), not kelvin (K).'
+          ]
+        },
+        {
+          id: 'l4_q4',
+          type: 'Calculation',
+          question: 'How many millimoles (mmol) of NaCl are contained in a 500 mL IV bag of 0.9% w/v normal saline (concentration = 154 mmol/L)?',
+          options: [
+            '15.4 mmol',
+            '77 mmol',
+            '154 mmol',
+            '308 mmol'
+          ],
+          correct: 1,
+          explanations: [
+            'Incorrect. 15.4 mmol is the amount in 100 mL (0.1 L), not 500 mL (0.5 L).',
+            'Correct! 500 mL × (1 L / 1,000 mL) = 0.500 L. Then 0.500 L × (154 mmol / 1 L) = 77 mmol of NaCl (or 4.5 g ÷ 58.44 g/mol = 0.0770 mol = 77 mmol).',
+            'Incorrect. 154 mmol is the amount in a full 1,000 mL (1 L) bag; a 500 mL bag holds half that amount.',
+            'Incorrect. 308 mmol would be contained in 2,000 mL (2 L) of normal saline.'
+          ]
+        }
+      ]
+    };
+
+    /* =========================================================================
+       FINAL GATED MASTERY EXAM (15 QUESTIONS ACROSS LESSONS 1–4)
+       ========================================================================= */
+    const finalExamQuestions = [
+      // LESSON 1 (Q1–Q3)
+      {
+        id: 'eq1',
+        lesson: 'lesson1',
+        lessonLabel: 'Lesson 1: Foundations of Chemistry in Pharmacy',
+        category: 'Conceptual',
+        question: 'Chemistry is defined as the study of matter, its properties, and the changes it undergoes. Why is chemistry considered "the central science" in pharmacy?',
+        options: [
+          'Because pharmacists only dispense inorganic mineral salts.',
+          'Because drug action, solubility, stability, and purity all depend on molecular structure and chemical interactions linking physics, biology, and medicine.',
+          'Because chemical equations replace the need for clinical patient counseling.',
+          'Because general chemistry eliminates the need for pharmacopoeial quality testing.'
+        ],
+        correct: 1,
+        solution: '<strong>Correct Answer: B</strong><br>Chemistry connects physics, biology, medicine, and pharmacy because drug binding to receptors/enzymes, aqueous solubility, shelf-life stability, and purity are all governed by molecular structure and chemical properties (Overby &amp; Chang, 2022).'
+      },
+      {
+        id: 'eq2',
+        lesson: 'lesson1',
+        lessonLabel: 'Lesson 1: Foundations of Chemistry in Pharmacy',
+        category: 'Classification Scenario',
+        question: 'A hospital quality-control laboratory performs an assay on incoming ampicillin vials to verify that the active drug content is within 98.0–102.0% of the label claim. Which branch of chemistry is being applied?',
+        options: [
+          'Analytical Chemistry',
+          'Inorganic Chemistry',
+          'Biochemistry',
+          'Physical Chemistry'
+        ],
+        correct: 0,
+        solution: '<strong>Correct Answer: A</strong><br><strong>Analytical Chemistry</strong> focuses on identifying and measuring what a sample contains—specifically identity, assay, and purity testing against pharmacopoeial standards.'
+      },
+      {
+        id: 'eq3',
+        lesson: 'lesson1',
+        lessonLabel: 'Lesson 1: Foundations of Chemistry in Pharmacy',
+        category: 'Classification Scenario',
+        question: 'Which pairing correctly matches a branch of chemistry with its pharmaceutical application?',
+        options: [
+          'Inorganic Chemistry &mdash; synthesis of carbon-based penicillins and paracetamol',
+          'Physical Chemistry &mdash; determining drug solubility, pH, and degradation kinetics (shelf life)',
+          'Biochemistry &mdash; calibrating glass volumetric pipettes',
+          'Pharmaceutical Chemistry &mdash; measuring melting points of pure metals'
+        ],
+        correct: 1,
+        solution: '<strong>Correct Answer: B</strong><br><strong>Physical Chemistry</strong> governs energy, reaction rates, and equilibria—directly determining drug solubility, pH, stability, and degradation kinetics (shelf life).'
+      },
+
+      // LESSON 2 (Q4–Q7)
+      {
+        id: 'eq4',
+        lesson: 'lesson2',
+        lessonLabel: 'Lesson 2: Matter, Properties, and Formulations',
+        category: 'Conceptual',
+        question: 'Which statement accurately distinguishes mass from weight in pharmaceutical practice?',
+        options: [
+          'Mass is the force of gravity on an object (SI unit: N), while weight is the amount of matter (SI unit: kg).',
+          'Mass is the amount of matter in a sample (SI unit: kg, reported in g or mg on a pharmacy balance), whereas weight is the gravitational force acting on that mass (unit: N).',
+          'Mass and weight have identical SI units and vary equally with altitude.',
+          'Pharmacy balances measure gravitational force in newtons (N) directly.'
+        ],
+        correct: 1,
+        solution: '<strong>Correct Answer: B</strong><br><strong>Mass</strong> is the invariant amount of matter (SI base unit: <strong>kg</strong>; reported in <strong>g</strong> or <strong>mg</strong> using a pharmacy balance), whereas <strong>weight</strong> is the force of gravity on that mass (unit: newton, <strong>N</strong>).'
+      },
+      {
+        id: 'eq5',
+        lesson: 'lesson2',
+        lessonLabel: 'Lesson 2: Matter, Properties, and Formulations',
+        category: 'Classification Scenario',
+        question: 'A suppository is solid at room temperature (25 °C) so it can be inserted easily, but melts or dissolves at body temperature (37 °C) to release the API. Melting point is an example of a:',
+        options: [
+          'Chemical property, because the API decomposes into new compounds.',
+          'Physical property, because the state changes from solid to liquid without altering chemical identity.',
+          'Chemical change, because covalent bonds are broken at 37 °C.',
+          'Heterogeneous chemical reaction.'
+        ],
+        correct: 1,
+        solution: '<strong>Correct Answer: B</strong><br><strong>Melting point</strong> is a <strong>physical property</strong>—it is observed/measured during a physical phase change (solid &rarr; liquid) without changing the chemical identity of the drug molecules.'
+      },
+      {
+        id: 'eq6',
+        lesson: 'lesson2',
+        lessonLabel: 'Lesson 2: Matter, Properties, and Formulations',
+        category: 'Classification Scenario',
+        question: 'You are dispensing two liquid medicines: (1) Sterile 0.9% NaCl intravenous injection, and (2) Amoxicillin oral suspension. How are these two formulations classified?',
+        options: [
+          'Both are pure chemical compounds.',
+          '0.9% NaCl injection is a homogeneous mixture (solution); amoxicillin oral suspension is a heterogeneous mixture.',
+          '0.9% NaCl injection is a heterogeneous mixture; amoxicillin oral suspension is a homogeneous mixture.',
+          'Both are heterogeneous mixtures requiring "Shake Well" labels.'
+        ],
+        correct: 1,
+        solution: '<strong>Correct Answer: B</strong><br><strong>0.9% NaCl injection</strong> is a uniform single-phase <strong>homogeneous mixture</strong> (solution). <strong>Amoxicillin oral suspension</strong> contains solid drug particles dispersed in a liquid, making it a <strong>heterogeneous mixture</strong> that must be shaken well before use.'
+      },
+      {
+        id: 'eq7',
+        lesson: 'lesson2',
+        lessonLabel: 'Lesson 2: Matter, Properties, and Formulations',
+        category: 'Conceptual',
+        question: 'In tablet manufacturing, microcrystalline cellulose acts as a diluent, povidone as a binder, and croscarmellose sodium as a disintegrant. Together with the API, these ingredients form a:',
+        options: [
+          'Pure element',
+          'Pure compound',
+          'Pharmaceutical formulation (mixture)',
+          'Volatile anaesthetic vapour'
+        ],
+        correct: 2,
+        solution: '<strong>Correct Answer: C</strong><br>While the isolated API is a pure substance, combining the API with functional excipients creates a <strong>pharmaceutical formulation (mixture)</strong>.'
+      },
+
+      // LESSON 3 (Q8–Q11)
+      {
+        id: 'eq8',
+        lesson: 'lesson3',
+        lessonLabel: 'Lesson 3: SI Units, Prefixes, and Medication Safety',
+        category: 'Conceptual',
+        question: 'Which set contains ONLY official SI base units?',
+        options: [
+          'kilogram (kg), litre (L), second (s), kelvin (K)',
+          'kilogram (kg), metre (m), second (s), mole (mol)',
+          'gram (g), metre (m), hour (h), degree Celsius (°C)',
+          'milligram (mg), millilitre (mL), ampere (A), candela (cd)'
+        ],
+        correct: 1,
+        solution: '<strong>Correct Answer: B</strong><br>The 7 SI base units are <strong>second (s), metre (m), kilogram (kg), ampere (A), kelvin (K), mole (mol), and candela (cd)</strong>. Litre (L), hour (h), and degree Celsius (°C) are not SI base units.'
+      },
+      {
+        id: 'eq9',
+        lesson: 'lesson3',
+        lessonLabel: 'Lesson 3: SI Units, Prefixes, and Medication Safety',
+        category: 'Medication-Safety Check',
+        question: 'A prescriber writes the following order on a hospital chart: "Give Levothyroxine .05 mg PO daily." Identify the TWO ISMP medication-safety errors in this order:',
+        options: [
+          'Missing leading zero (".05 mg" instead of "0.05 mg") and potential 10-fold overdose risk if the decimal point is missed.',
+          'Use of "PO" instead of "IV" and use of "mg" instead of "cc".',
+          'Use of a trailing zero and missing space between "Levothyroxine" and ".05".',
+          'There are no safety errors; ".05 mg" is standard ISMP notation.'
+        ],
+        correct: 0,
+        solution: '<strong>Correct Answer: A</strong><br>Writing <strong>".05 mg"</strong> omits the mandatory <strong>leading zero</strong> ("0.05 mg"). If the decimal point is missed, ".05 mg" can be misread as "05 mg" (5 mg), causing a <strong>100-fold or 10-fold overdose</strong>.'
+      },
+      {
+        id: 'eq10',
+        lesson: 'lesson3',
+        lessonLabel: 'Lesson 3: SI Units, Prefixes, and Medication Safety',
+        category: 'Medication-Safety Check',
+        question: 'Which written dose expression complies completely with ISMP safe medication writing guidelines?',
+        options: [
+          '10.0 mL',
+          '500 µg',
+          '15 cc',
+          '250 mcg'
+        ],
+        correct: 3,
+        solution: '<strong>Correct Answer: D</strong><br><strong>"250 mcg"</strong> avoids the error-prone Greek letter "µg" (which looks like "mg"), has no trailing zero (unlike "10.0 mL"), avoids "cc" (unlike "15 cc"), and includes a space between the number and unit.'
+      },
+      {
+        id: 'eq11',
+        lesson: 'lesson3',
+        lessonLabel: 'Lesson 3: SI Units, Prefixes, and Medication Safety',
+        category: 'Conceptual',
+        question: 'Arrange the following SI prefixes in order from LARGEST factor to SMALLEST factor:',
+        options: [
+          'mega (M) > kilo (k) > milli (m) > micro (µ) > nano (n) > pico (p)',
+          'kilo (k) > mega (M) > micro (µ) > milli (m) > pico (p) > nano (n)',
+          'mega (M) > kilo (k) > nano (n) > micro (µ) > milli (m) > pico (p)',
+          'pico (p) > nano (n) > micro (µ) > milli (m) > kilo (k) > mega (M)'
+        ],
+        correct: 0,
+        solution: '<strong>Correct Answer: A</strong><br>From largest to smallest: <strong>mega (10<sup>6</sup>) &gt; kilo (10<sup>3</sup>) &gt; milli (10<sup>&minus;3</sup>) &gt; micro (10<sup>&minus;6</sup>) &gt; nano (10<sup>&minus;9</sup>) &gt; pico (10<sup>&minus;12</sup>)</strong>.'
+      },
+
+      // LESSON 4 (Q12–Q15)
+      {
+        id: 'eq12',
+        lesson: 'lesson4',
+        lessonLabel: 'Lesson 4: Pharmaceutical Unit Conversions',
+        category: 'Dimensional Analysis',
+        question: 'A child weighing 18 kg is prescribed ibuprofen 10 mg/kg per dose. Ibuprofen oral suspension is available as 100 mg/5 mL. What volume (in mL) should be administered per dose?',
+        options: [
+          '3.6 mL',
+          '9 mL',
+          '18 mL',
+          '36 mL'
+        ],
+        correct: 1,
+        solution: '<strong>Correct Answer: B (9 mL)</strong><br>' +
+          'Step 1 (Dose): 18 <span class="unit-cancel">kg</span> &times; (10 mg / 1 <span class="unit-cancel">kg</span>) = <strong>180 mg</strong><br>' +
+          'Step 2 (Volume): 180 <span class="unit-cancel">mg</span> &times; (5 mL / 100 <span class="unit-cancel">mg</span>) = 900 / 100 mL = <strong>9 mL</strong>'
+      },
+      {
+        id: 'eq13',
+        lesson: 'lesson4',
+        lessonLabel: 'Lesson 4: Pharmaceutical Unit Conversions',
+        category: 'Dimensional Analysis',
+        question: 'A transdermal fentanyl patch delivers 50 mcg/h. How many milligrams (mg) of fentanyl are delivered over a full 24-hour period?',
+        options: [
+          '0.12 mg',
+          '1.2 mg',
+          '12 mg',
+          '1,200 mg'
+        ],
+        correct: 1,
+        solution: '<strong>Correct Answer: B (1.2 mg)</strong><br>' +
+          'Step 1 (Total mcg in 24 h): 50 mcg/<span class="unit-cancel">h</span> &times; 24 <span class="unit-cancel">h</span> = <strong>1,200 mcg</strong><br>' +
+          'Step 2 (Convert mcg to mg): 1,200 <span class="unit-cancel">mcg</span> &times; (1 mg / 1,000 <span class="unit-cancel">mcg</span>) = <strong>1.2 mg</strong>'
+      },
+      {
+        id: 'eq14',
+        lesson: 'lesson4',
+        lessonLabel: 'Lesson 4: Pharmaceutical Unit Conversions',
+        category: 'Dimensional Analysis',
+        question: 'Normal saline is 0.9% w/v NaCl (M = 58.44 g/mol), which corresponds to 154 mmol/L. How many millimoles (mmol) of sodium ions (Na⁺) are delivered by infusing 250 mL of 0.9% NaCl?',
+        options: [
+          '15.4 mmol',
+          '38.5 mmol',
+          '77 mmol',
+          '154 mmol'
+        ],
+        correct: 1,
+        solution: '<strong>Correct Answer: B (38.5 mmol)</strong><br>' +
+          'Step 1 (Convert volume to L): 250 <span class="unit-cancel">mL</span> &times; (1 L / 1,000 <span class="unit-cancel">mL</span>) = <strong>0.250 L</strong><br>' +
+          'Step 2 (Calculate mmol NaCl): 0.250 <span class="unit-cancel">L</span> &times; (154 mmol NaCl / 1 <span class="unit-cancel">L</span>) = <strong>38.5 mmol NaCl</strong><br>' +
+          'Step 3 (Ion dissociation): Since 1 NaCl &rarr; 1 Na<sup>+</sup> + 1 Cl<sup>&minus;</sup>, 38.5 <span class="unit-cancel">mmol NaCl</span> &times; (1 mmol Na<sup>+</sup> / 1 <span class="unit-cancel">mmol NaCl</span>) = <strong>38.5 mmol Na<sup>+</sup></strong>.'
+      },
+      {
+        id: 'eq15',
+        lesson: 'lesson4',
+        lessonLabel: 'Lesson 4: Pharmaceutical Unit Conversions',
+        category: 'Dimensional Analysis',
+        question: 'A biologic vaccine must be stored in a pharmaceutical freezer at &minus;20 °C. What is this storage temperature in kelvin (K) and degrees Fahrenheit (°F)?',
+        options: [
+          '293.15 K and &minus;4 °F',
+          '253.15 K and &minus;4 °F',
+          '253.15 K and 36 °F',
+          '273.15 K and 0 °F'
+        ],
+        correct: 1,
+        solution: '<strong>Correct Answer: B (253.15 K and &minus;4 °F)</strong><br>' +
+          'Kelvin: T/K = t/°C + 273.15 = &minus;20 + 273.15 = <strong>253.15 K</strong><br>' +
+          'Fahrenheit: t/°F = (1.8 &times; &minus;20) + 32 = &minus;36 + 32 = <strong>&minus;4 °F</strong>'
+      }
+    ];
+
+    /* =========================================================================
+       NAVIGATION & PROGRESS HELPERS
+       ========================================================================= */
+    function isLessonQuizComplete(lessonKey) {
+      const questions = selfChecks[lessonKey] || [];
+      return questions.every(q => state.selfCheckAnswers[q.id] !== undefined);
+    }
+
+    function isLessonCompleted(lessonKey) {
+      return state.lessonsRead[lessonKey] && isLessonQuizComplete(lessonKey);
+    }
+
+    function calculateOverallProgress() {
+      // 4 lessons (20% each = 80%) + Final Exam passed (20%) = 100%
+      let pct = 0;
+      ['lesson1', 'lesson2', 'lesson3', 'lesson4'].forEach(lk => {
+        if (state.lessonsRead[lk]) pct += 10;
+        if (isLessonQuizComplete(lk)) pct += 10;
+      });
+      if (state.module2Unlocked) pct += 20;
+      return Math.min(100, pct);
+    }
+
+    function navigateTo(viewId) {
+      if (viewId === 'module2' && !state.module2Unlocked) {
+        return; // Strictly gated until Final Exam >= 80%
+      }
+      state.currentView = viewId;
+      saveState();
+      renderSidebar();
+      renderMainContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Close mobile sidebar if open
+      const sidebar = document.getElementById('sidebarNav');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('sidebarNav');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function updateStudentName(val) {
+      state.studentName = val;
+      saveState();
+      const certNameEl = document.getElementById('certStudentNameDisplay');
+      if (certNameEl) {
+        certNameEl.textContent = val.trim() || 'Pharmacy Student';
+      }
+    }
+
+    function markLessonRead(lessonKey, nextView) {
+      state.lessonsRead[lessonKey] = true;
+      saveState();
+      if (nextView) {
+        navigateTo(nextView);
+      } else {
+        renderSidebar();
+        renderMainContent();
+      }
+    }
+
+    function selectSelfCheckOption(lessonKey, questionId, optionIndex) {
+      state.selfCheckAnswers[questionId] = optionIndex;
+      // Automatically mark lesson as read when student actively engages with self-check
+      state.lessonsRead[lessonKey] = true;
+      saveState();
+      renderSidebar();
+      renderMainContent();
+    }
+
+    /* =========================================================================
+       SIDEBAR RENDERER
+       ========================================================================= */
+    function renderSidebar() {
+      const pct = calculateOverallProgress();
+      document.getElementById('headerProgressText').textContent = `${pct}% Complete`;
+      document.getElementById('headerProgressBar').style.width = `${pct}%`;
+
+      const nameInput = document.getElementById('studentNameInput');
+      if (nameInput && nameInput.value !== state.studentName) {
+        nameInput.value = state.studentName;
+      }
+
+      const navItems = [
+        {
+          id: 'overview',
+          badge: 'SYLLABUS',
+          title: 'Course Overview & Syllabus',
+          done: false,
+          locked: false
+        },
+        {
+          id: 'lesson1',
+          badge: 'LESSON 1',
+          title: 'Foundations of Chemistry in Pharmacy',
+          done: isLessonCompleted('lesson1'),
+          locked: false
+        },
+        {
+          id: 'lesson2',
+          badge: 'LESSON 2',
+          title: 'Matter, Properties, and Formulations',
+          done: isLessonCompleted('lesson2'),
+          locked: false
+        },
+        {
+          id: 'lesson3',
+          badge: 'LESSON 3',
+          title: 'SI Units, Prefixes & Medication Safety',
+          done: isLessonCompleted('lesson3'),
+          locked: false
+        },
+        {
+          id: 'lesson4',
+          badge: 'LESSON 4',
+          title: 'Pharmaceutical Unit Conversions',
+          done: isLessonCompleted('lesson4'),
+          locked: false
+        },
+        {
+          id: 'exam',
+          badge: 'GATED EXAM',
+          title: 'Final Mastery Exam (15 Qs)',
+          done: state.module2Unlocked,
+          locked: false
+        },
+        {
+          id: 'module2',
+          badge: state.module2Unlocked ? 'UNLOCKED 🔓' : 'LOCKED 🔒',
+          title: 'Module 2: Atoms, Molecules, and Ions',
+          done: false,
+          locked: !state.module2Unlocked
+        }
+      ];
+
+      const container = document.getElementById('navMenuContainer');
+      container.innerHTML = navItems.map(item => {
+        const isActive = state.currentView === item.id;
+        if (item.locked) {
+          return `
+            <div title="Pass the Final Mastery Exam with &ge; 80% to unlock Module 2"
+                 class="w-full text-left px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-100/80 text-slate-400 cursor-not-allowed select-none flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] font-bold tracking-wider uppercase text-slate-400">${item.badge}</div>
+                <div class="text-xs font-semibold leading-snug mt-0.5">${item.title}</div>
+              </div>
+              <span class="text-base shrink-0" aria-hidden="true">🔒</span>
+            </div>
+          `;
+        }
+
+        const activeClasses = isActive
+          ? 'bg-[#1B365D] text-white border-[#1B365D] shadow-sm'
+          : item.id === 'module2' && state.module2Unlocked
+            ? 'bg-emerald-50 text-emerald-950 border-emerald-300 hover:bg-emerald-100'
+            : 'bg-white text-slate-800 border-slate-200 hover:border-[#C59B27] hover:bg-slate-50';
+
+        const badgeClasses = isActive
+          ? 'text-[#D4AF37]'
+          : item.id === 'module2' && state.module2Unlocked
+            ? 'text-emerald-700'
+            : 'text-[#1B365D]';
+
+        return `
+          <button onclick="navigateTo('${item.id}')"
+                  class="w-full text-left px-3.5 py-3 rounded-xl border transition flex items-center justify-between gap-2 ${activeClasses}">
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold tracking-wider uppercase ${badgeClasses}">${item.badge}</div>
+              <div class="text-xs font-semibold leading-snug mt-0.5 truncate">${item.title}</div>
+            </div>
+            ${item.done ? `
+              <span class="w-5 h-5 rounded-full ${isActive ? 'bg-[#D4AF37] text-[#1B365D]' : 'bg-emerald-100 text-emerald-700'} flex items-center justify-center text-xs font-extrabold shrink-0" title="Completed">
+                ✓
+              </span>
+            ` : item.id === 'module2' ? `
+              <span class="text-sm shrink-0">🔓</span>
+            ` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       REUSABLE UI HELPERS: LEARNING OBJECTIVES, CALLOUT BOX, SELF-CHECK ENGINE
+       ========================================================================= */
+    function renderLearningObjectives(objectives) {
+      return `
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 mb-6">
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-8 h-8 rounded-lg bg-[#1B365D] text-[#D4AF37] flex items-center justify-center font-bold text-sm">🎯</span>
+            <h3 class="text-base font-bold text-[#1B365D] uppercase tracking-wide">Learning Objectives</h3>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">Upon completing this lesson, you will be able to:</p>
+          <ul class="space-y-2.5">
+            ${objectives.map(obj => `
+              <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                <span class="mt-0.5 px-2 py-0.5 rounded text-[11px] font-extrabold uppercase tracking-wider bg-amber-100 text-[#1B365D] border border-amber-300 shrink-0">${obj.verb}</span>
+                <span>${obj.text}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </section>
+      `;
+    }
+
+    function renderSafetyCallout(title, contentHtml) {
+      return `
+        <aside class="my-6 rounded-2xl border-l-4 border-amber-500 bg-amber-50/90 border border-amber-200 p-5 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center font-bold text-sm shrink-0">⚠️</span>
+            <h4 class="text-sm font-extrabold uppercase tracking-wider text-amber-950">Medication Safety &bull; ${title}</h4>
+          </div>
+          <div class="text-sm text-amber-950/90 leading-relaxed space-y-2">
+            ${contentHtml}
+          </div>
+        </aside>
+      `;
+    }
+
+    function renderSelfCheckSection(lessonKey, lessonTitle) {
+      const questions = selfChecks[lessonKey];
+      const answeredCount = questions.filter(q => state.selfCheckAnswers[q.id] !== undefined).length;
+
+      return `
+        <section class="mt-8 bg-white rounded-2xl border-2 border-[#1B365D]/15 shadow-sm overflow-hidden">
+          <div class="bg-[#1B365D] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">Formative Self-Assessment</span>
+              <h3 class="text-base sm:text-lg font-bold">Quick Self-Check: ${lessonTitle}</h3>
+            </div>
+            <span class="text-xs font-semibold bg-[#002D72] px-3 py-1 rounded-full border border-blue-400/30">
+              ${answeredCount} / ${questions.length} Answered
+            </span>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-6">
+            ${questions.map((q, idx) => {
+              const selected = state.selfCheckAnswers[q.id];
+              const isAnswered = selected !== undefined;
+              const isCorrect = selected === q.correct;
+
+              return `
+                <div class="p-4 sm:p-5 rounded-xl border ${isAnswered ? (isCorrect ? 'border-emerald-300 bg-emerald-50/30' : 'border-rose-300 bg-rose-50/30') : 'border-slate-200 bg-slate-50/60'}">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#1B365D]">Question ${idx + 1} &bull; ${q.type}</span>
+                    ${isAnswered ? `
+                      <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                        ${isCorrect ? '✓ Correct' : '✕ Review Explanation'}
+                      </span>
+                    ` : ''}
+                  </div>
+                  <p class="text-sm sm:text-base font-semibold text-slate-900 mb-3">${q.question}</p>
+
+                  <div class="space-y-2">
+                    ${q.options.map((opt, optIdx) => {
+                      let btnStyle = 'bg-white border-slate-300 text-slate-800 hover:border-[#1B365D] hover:bg-blue-50/40';
+                      let marker = String.fromCharCode(65 + optIdx);
+
+                      if (isAnswered) {
+                        if (optIdx === q.correct) {
+                          btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold ring-1 ring-emerald-500';
+                        } else if (optIdx === selected && optIdx !== q.correct) {
+                          btnStyle = 'bg-rose-50 border-rose-500 text-rose-950 font-semibold ring-1 ring-rose-500';
+                        } else {
+                          btnStyle = 'bg-white/70 border-slate-200 text-slate-500';
+                        }
+                      }
+
+                      return `
+                        <button onclick="selectSelfCheckOption('${lessonKey}', '${q.id}', ${optIdx})"
+                                class="w-full text-left p-3 rounded-xl border text-sm transition flex items-start gap-3 ${btnStyle}">
+                          <span class="w-6 h-6 rounded-lg border flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${isAnswered && optIdx === q.correct ? 'bg-emerald-600 text-white border-emerald-600' : isAnswered && optIdx === selected ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-100 text-slate-700 border-slate-300'}">
+                            ${marker}
+                          </span>
+                          <span class="flex-1">${opt}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  ${isAnswered ? `
+                    <div class="mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed ${isCorrect ? 'bg-emerald-100/80 text-emerald-950 border border-emerald-300' : 'bg-amber-50 text-slate-800 border border-amber-300'}">
+                      <div class="font-bold mb-1 ${isCorrect ? 'text-emerald-900' : 'text-rose-800'}">
+                        ${isCorrect ? 'Step-by-Step Feedback:' : 'Why your choice was incorrect & Step-by-Step Feedback:'}
+                      </div>
+                      ${!isCorrect ? `<p class="mb-2 text-rose-900"><strong>Your choice (${String.fromCharCode(65 + selected)}):</strong> ${q.explanations[selected]}</p>` : ''}
+                      <p class="text-emerald-950"><strong>Correct answer (${String.fromCharCode(65 + q.correct)}):</strong> ${q.explanations[q.correct]}</p>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderLessonFooterNav(lessonKey, prevView, nextView, nextLabel) {
+      const readDone = state.lessonsRead[lessonKey];
+      return `
+        <div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="navigateTo('${prevView}')" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-sm font-semibold transition">
+            &larr; Previous
+          </button>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="markLessonRead('${lessonKey}', null)"
+                    class="px-4 py-2.5 rounded-xl border text-sm font-semibold transition ${readDone ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-amber-50 border-amber-300 text-amber-900 hover:bg-amber-100'}">
+              ${readDone ? '✓ Lesson Marked Complete' : 'Mark Lesson as Read'}
+            </button>
+            <button onclick="markLessonRead('${lessonKey}', '${nextView}')"
+                    class="px-5 py-2.5 rounded-xl bg-[#1B365D] hover:bg-[#002D72] text-white text-sm font-bold shadow-sm transition">
+              ${nextLabel} &rarr;
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       VIEW 0: COURSE OVERVIEW & SYLLABUS
+       ========================================================================= */
+    function renderOverviewView() {
+      const lessonsCompletedCount = ['lesson1', 'lesson2', 'lesson3', 'lesson4'].filter(isLessonCompleted).length;
+
+      return `
+        <div class="space-y-6">
+          <!-- Hero Banner -->
+          <div class="bg-gradient-to-br from-[#1B365D] via-[#002D72] to-[#1B365D] text-white rounded-2xl p-6 sm:p-8 shadow-lg border-b-4 border-[#C59B27]">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-bold uppercase tracking-wider mb-3">
+              Faculty of Pharmacy &bull; Self-Paced E-Learning Module
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+              Module 1: Introduction to General Chemistry
+            </h2>
+            <p class="text-blue-100 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+              Welcome to <strong>GEN108 General Chemistry</strong> (Academic Year 2026&ndash;2027). Master the chemical foundations of pharmaceutical science, dosage-form classification, SI measurement standards, ISMP medication-safety rules, and dimensional analysis before unlocking <strong>Module 2: Atoms, Molecules, and Ions</strong>.
+            </p>
+
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="bg-white/10 rounded-xl p-3.5 border border-white/15">
+                <div class="text-blue-200 uppercase font-semibold">Course Lecturer</div>
+                <div class="text-sm font-bold text-white mt-0.5">Mao Kim Chhay</div>
+                <div class="text-blue-200 mt-0.5">Head of Basics Pharmaceutical Sciences</div>
+              </div>
+              <div class="bg-white/10 rounded-xl p-3.5 border border-white/15">
+                <div class="text-blue-200 uppercase font-semibold">Module Structure</div>
+                <div class="text-sm font-bold text-white mt-0.5">4 Self-Paced Lessons</div>
+                <div class="text-blue-200 mt-0.5">16 Formative Self-Check Questions</div>
+              </div>
+              <div class="bg-white/10 rounded-xl p-3.5 border border-white/15">
+                <div class="text-blue-200 uppercase font-semibold">Progression Gate</div>
+                <div class="text-sm font-bold text-[#D4AF37] mt-0.5">Final Exam &ge; 80% (12/15)</div>
+                <div class="text-blue-200 mt-0.5">Unlocks Module 2 automatically</div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button onclick="navigateTo('lesson1')" class="px-5 py-3 rounded-xl bg-[#C59B27] hover:bg-[#D4AF37] text-[#1B365D] font-extrabold text-sm shadow-md transition">
+                Start Lesson 1: Foundations of Chemistry &rarr;
+              </button>
+              <button onclick="navigateTo('exam')" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm border border-white/25 transition">
+                Go to Final Mastery Exam
+              </button>
+            </div>
+          </div>
+
+          <!-- Course Roadmap Cards -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-bold text-[#1B365D]">Module 1 Learning Roadmap</h3>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">${lessonsCompletedCount} / 4 Lessons Completed</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${[
+                {
+                  key: 'lesson1',
+                  num: '01',
+                  title: 'Foundations of Chemistry in Pharmacy',
+                  desc: 'Definition of chemistry as the central science, pharmaceutical importance, and the 6 branches of chemistry applied to drug discovery, QC, and clinical care.'
+                },
+                {
+                  key: 'lesson2',
+                  num: '02',
+                  title: 'Matter, Properties, and Formulations',
+                  desc: 'Mass vs. weight, solid/liquid/gas dosage forms, physical vs. chemical changes (aspirin hydrolysis), and APIs (pure substances) vs. formulations (mixtures).'
+                },
+                {
+                  key: 'lesson3',
+                  num: '03',
+                  title: 'SI Units, Prefixes, and Medication Safety',
+                  desc: 'The 7 SI base units, °C vs. L, essential SI prefixes (pico to mega), and ISMP safe writing rules (mcg vs. µg, leading zeros, no trailing zeros).'
+                },
+                {
+                  key: 'lesson4',
+                  num: '04',
+                  title: 'Pharmaceutical Unit Conversions',
+                  desc: '4-step dimensional analysis with unit cancellations: paediatric weight-based dosing, mcg-to-mg conversions, 0.9% NaCl in mmol/L, and storage temperatures.'
+                }
+              ].map(item => {
+                const done = isLessonCompleted(item.key);
+                return `
+                  <div onclick="navigateTo('${item.key}')" class="cursor-pointer group rounded-xl border ${done ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200 bg-slate-50/50'} hover:border-[#1B365D] p-4 transition flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-[#1B365D] text-[#D4AF37]">LESSON ${item.num}</span>
+                        <span class="text-xs font-bold ${done ? 'text-emerald-700' : 'text-slate-400 group-hover:text-[#1B365D]'}">
+                          ${done ? '✓ Completed' : 'Start Lesson →'}
+                        </span>
+                      </div>
+                      <h4 class="font-bold text-slate-900 group-hover:text-[#1B365D] transition">${item.title}</h4>
+                      <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${item.desc}</p>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Gated Progression Rule Info Box -->
+            <div class="mt-6 rounded-xl bg-slate-900 text-white p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">Course Progression Policy</div>
+                <p class="text-sm text-slate-200 mt-1">
+                  Complete all 4 lessons and pass the <strong>15-Question Final Mastery Exam</strong> with a minimum score of <strong>80% (12/15)</strong> to unlock <strong>Module 2: Atoms, Molecules, and Ions</strong>.
+                </p>
+              </div>
+              <button onclick="navigateTo('exam')" class="shrink-0 px-4 py-2.5 rounded-xl bg-[#C59B27] hover:bg-[#D4AF37] text-[#1B365D] font-bold text-xs uppercase tracking-wider transition">
+                Launch Final Exam
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       LESSON 1: FOUNDATIONS OF CHEMISTRY IN PHARMACY
+       ========================================================================= */
+    function renderLesson1View() {
+      const branches = [
+        {
+          name: '1. Organic Chemistry',
+          focus: 'Carbon-based compounds: molecular structure, functional groups, and synthetic reactions.',
+          app: 'Most small-molecule drugs are organic compounds—for example, aspirin (C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>), paracetamol (C<sub>8</sub>H<sub>9</sub>NO<sub>2</sub>), and &beta;-lactam antibiotics such as penicillins.'
+        },
+        {
+          name: '2. Inorganic Chemistry',
+          focus: 'Metals, mineral salts, coordination complexes, and non-carbon-framework compounds.',
+          app: 'Intravenous electrolytes (NaCl, KCl), antacids (Mg(OH)<sub>2</sub>), iron supplements for anaemia, lithium carbonate, and the platinum anticancer drug cisplatin.'
+        },
+        {
+          name: '3. Analytical Chemistry',
+          focus: 'Qualitative identification and quantitative measurement of what a sample contains.',
+          app: 'Pharmaceutical quality control (QC): identity, potency assay, and impurity testing against official pharmacopoeial standards (e.g., European Pharmacopoeia, Ph. Eur.).'
+        },
+        {
+          name: '4. Physical Chemistry',
+          focus: 'Energy, thermodynamics, reaction rates, and chemical equilibria of systems.',
+          app: 'Predicting aqueous solubility, pH-ionization profiles, drug stability, and degradation kinetics used to establish a medicine\'s shelf life.'
+        },
+        {
+          name: '5. Biochemistry',
+          focus: 'Chemical structures and metabolic pathways within living biological systems.',
+          app: 'Understanding drug&ndash;receptor and drug&ndash;enzyme binding mechanisms, pharmacodynamics, and hepatic drug metabolism (e.g., CYP450 enzymes).'
+        },
+        {
+          name: '6. Pharmaceutical Chemistry',
+          focus: 'Design, synthesis, and molecular optimisation of bioactive therapeutic agents.',
+          app: 'Structure&ndash;activity relationships (SAR); discovering new drug candidates and optimizing Active Pharmaceutical Ingredients (APIs) for potency and safety.'
+        }
+      ];
+
+      return `
+        <div>
+          <div class="mb-5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#C59B27]">Module 1 &bull; Lesson 1 of 4</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1B365D] mt-1">Foundations of Chemistry in Pharmacy</h2>
+            <p class="text-sm text-slate-600 mt-1">Why chemistry is the central science of medicine and how its six branches serve pharmacy practice.</p>
+          </div>
+
+          ${renderLearningObjectives([
+            { verb: 'DEFINE', text: 'Chemistry and explain why it serves as the essential scientific foundation of pharmacy.' },
+            { verb: 'IDENTIFY', text: 'The six major branches of chemistry and match each branch to its real-world pharmaceutical application.' }
+          ])}
+
+          <!-- Reading Content -->
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6 text-slate-700 leading-relaxed text-sm sm:text-base">
+            <div>
+              <h3 class="text-lg font-bold text-[#1B365D] mb-2">1.1 What Is Chemistry?</h3>
+              <div class="bg-blue-50/70 border-l-4 border-[#1B365D] p-4 rounded-r-xl text-slate-800">
+                <p class="font-semibold italic">"Chemistry is the study of matter, its properties, and the changes it undergoes."</p>
+                <p class="text-xs text-slate-500 mt-1">&mdash; Overby &amp; Chang (2022)</p>
+              </div>
+              <p class="mt-3">
+                Chemistry is universally recognized as <strong>"the central science"</strong> because it bridges <strong>Physics</strong> (energy and atomic forces) with <strong>Biology</strong>, <strong>Medicine</strong>, and <strong>Pharmacy</strong>. Every medicine you formulate, dispense, or monitor is a carefully engineered collection of chemical substances interacting with the human body.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-lg font-bold text-[#1B365D] mb-2">1.2 Why Chemistry Matters to Pharmacy</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-3">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-xs font-extrabold uppercase text-[#1B365D] mb-1">Molecular Drug Action</div>
+                  <p class="text-xs sm:text-sm text-slate-600">Therapeutic action starts at the molecular scale: a drug binds to a biological target (receptor, enzyme, or ion transporter) through specific chemical interactions.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-xs font-extrabold uppercase text-[#1B365D] mb-1">Safety &amp; Efficacy</div>
+                  <p class="text-xs sm:text-sm text-slate-600"><strong>Solubility</strong> (can the drug dissolve to be absorbed?), <strong>stability</strong> (does it resist breakdown?), and <strong>purity</strong> directly decide whether a medicine is safe and effective.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-xs font-extrabold uppercase text-[#1B365D] mb-1">Curriculum Foundation</div>
+                  <p class="text-xs sm:text-sm text-slate-600">General chemistry provides the core toolkit for atomic structure, bonding, stoichiometry, solutions, pH buffers, and redox metabolism.</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-lg font-bold text-[#1B365D] mb-2">1.3 The Six Branches of Chemistry in Pharmacy</h3>
+              <p class="text-sm text-slate-600 mb-4">Although chemistry is a unified science, pharmaceutical education and industry rely on six specialized branches:</p>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${branches.map(b => `
+                  <div class="rounded-xl border border-slate-200 p-4 hover:border-[#C59B27] transition bg-slate-50/50">
+                    <h4 class="font-bold text-[#1B365D] text-sm sm:text-base">${b.name}</h4>
+                    <p class="text-xs text-slate-600 mt-1"><strong>Core Focus:</strong> ${b.focus}</p>
+                    <p class="text-xs text-slate-800 mt-2 pt-2 border-t border-slate-200"><strong>Pharmacy Application:</strong> ${b.app}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            ${renderSafetyCallout(
+              'Protecting Patients Through Physical & Analytical Chemistry',
+              `<p>Two branches of chemistry act as silent guardians of patient safety before any medicine reaches a pharmacy shelf:</p>
+               <ul class="list-disc pl-5 space-y-1">
+                 <li><strong>Physical Chemistry (Degradation Kinetics):</strong> Determines how fast an active drug degrades under heat, humidity, or light. This establishes accurate <strong>expiry dates</strong> so patients do not receive subpotent antibiotics or toxic breakdown products.</li>
+                 <li><strong>Analytical Chemistry (Pharmacopoeial QC):</strong> Ensures every manufactured batch meets strict pharmacopoeial assay limits (e.g., 99.0&ndash;101.0% purity for paracetamol), preventing counterfeit or contaminated medicines from reaching patients.</li>
+               </ul>`
+            )}
+          </article>
+
+          ${renderSelfCheckSection('lesson1', 'Foundations of Chemistry in Pharmacy')}
+          ${renderLessonFooterNav('lesson1', 'overview', 'lesson2', 'Next: Lesson 2')}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       LESSON 2: MATTER, PROPERTIES, AND FORMULATIONS
+       ========================================================================= */
+    function renderLesson2View() {
+      return `
+        <div>
+          <div class="mb-5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#C59B27]">Module 1 &bull; Lesson 2 of 4</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1B365D] mt-1">Matter, Properties, and Formulations</h2>
+            <p class="text-sm text-slate-600 mt-1">States of matter, physical vs. chemical changes, and how pure APIs become patient-ready medicines.</p>
+          </div>
+
+          ${renderLearningObjectives([
+            { verb: 'DISTINGUISH', text: 'Between mass and weight, and compare solids, liquids, and gases using pharmaceutical dosage-form examples.' },
+            { verb: 'DISTINGUISH', text: 'Between physical and chemical properties/changes using practical pharmacy examples.' },
+            { verb: 'CLASSIFY', text: 'Matter as elements, compounds, homogeneous mixtures, or heterogeneous mixtures, relating them to APIs and formulations.' }
+          ])}
+
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6 text-slate-700 leading-relaxed text-sm sm:text-base">
+            <!-- Section 2.1 -->
+            <div>
+              <h3 class="text-lg font-bold text-[#1B365D] mb-2">2.1 Understanding Matter: Mass vs. Weight</h3>
+              <p><strong>Matter</strong> is anything that has mass and occupies space (volume). In pharmaceutical compounding and dispensing, it is essential to distinguish between <strong>mass</strong> and <strong>weight</strong>:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3">
+                <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200">
+                  <div class="font-bold text-[#1B365D]">Mass (SI Unit: kg)</div>
+                  <p class="text-xs sm:text-sm text-slate-700 mt-1">The invariant amount of matter in a substance. An analytical balance compares masses against calibrated reference standards, so in pharmacy we report drug mass in <strong>g</strong> or <strong>mg</strong>.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="font-bold text-slate-800">Weight (Unit: newton, N)</div>
+                  <p class="text-xs sm:text-sm text-slate-700 mt-1">The downward force of gravity acting on that mass (<em>W = m &times; g</em>). Weight varies slightly with gravitational field, whereas mass remains constant everywhere.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 2.2 -->
+            <div>
+              <h3 class="text-lg font-bold text-[#1B365D] mb-2">2.2 The Three States of Matter in Pharmacy</h3>
+              <div class="overflow-x-auto rounded-xl border border-slate-200 mt-3">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="bg-[#1B365D] text-white">
+                      <th class="p-3 font-bold">State</th>
+                      <th class="p-3 font-bold">Shape &amp; Volume</th>
+                      <th class="p-3 font-bold">Particle Arrangement</th>
+                      <th class="p-3 font-bold">Pharmaceutical Dosage Forms</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    <tr class="bg-white">
+                      <td class="p-3 font-bold text-[#1B365D]">Solid</td>
+                      <td class="p-3">Definite shape &amp; definite volume</td>
+                      <td class="p-3">Closely packed in fixed positions; vibrate in place</td>
+                      <td class="p-3">Tablets, capsules, bulk powders, suppositories*</td>
+                    </tr>
+                    <tr class="bg-slate-50">
+                      <td class="p-3 font-bold text-[#1B365D]">Liquid</td>
+                      <td class="p-3">Definite volume; takes shape of container</td>
+                      <td class="p-3">Close together but free to flow past one another</td>
+                      <td class="p-3">Oral solutions, syrups, injections, eye drops, purified water</td>
+                    </tr>
+                    <tr class="bg-white">
+                      <td class="p-3 font-bold text-[#1B365D]">Gas</td>
+                      <td class="p-3">No definite shape or volume; expands to fill container</td>
+                      <td class="p-3">Far apart, moving rapidly; highly compressible</td>
+                      <td class="p-3">Medical oxygen (O<sub>2</sub>), nitrous oxide (N<sub>2</sub>O), volatile anaesthetic vapours (sevoflurane)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="text-xs text-slate-500 mt-2">
+                *<strong>Clinical Notes:</strong> Suppositories are formulated to be solid at room temperature (25 &deg;C) for insertion, then melt or dissolve at body temperature (37 &deg;C). Oral suspensions consist of solid particles dispersed in a liquid; metered-dose inhaler (MDI) propellants are liquefied gases under pressure.
+              </p>
+            </div>
+
+            <!-- Section 2.3 -->
+            <div>
+              <h3 class="text-lg font-bold text-[#1B365D] mb-2">2.3 Physical vs. Chemical Properties &amp; Changes</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+                <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70">
+                  <h4 class="font-bold text-[#1B365D] text-base">Physical Properties &amp; Changes</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-1">Observed or measured <strong>without changing</strong> the chemical identity of the substance.</p>
+                  <ul class="list-disc pl-5 text-xs sm:text-sm text-slate-700 mt-2 space-y-1">
+                    <li><strong>Properties:</strong> Colour, crystal form, melting point, solubility, density (<em>&rho; = m / V</em>).</li>
+                    <li><strong>Monograph Example:</strong> Paracetamol (C<sub>8</sub>H<sub>9</sub>NO<sub>2</sub>) is a white crystalline powder, sparingly soluble in water, freely soluble in ethanol, m.p. 168&ndash;172 &deg;C (Ph. Eur. 0049).</li>
+                    <li><strong>Physical Change:</strong> Crushing a tablet with a mortar and pestle changes particle size, not molecular structure.</li>
+                  </ul>
+                </div>
+
+                <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70">
+                  <h4 class="font-bold text-[#1B365D] text-base">Chemical Properties &amp; Changes</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-1">Observed <strong>only when a substance reacts</strong> and forms new chemical substances.</p>
+                  <ul class="list-disc pl-5 text-xs sm:text-sm text-slate-700 mt-2 space-y-1">
+                    <li><strong>Properties:</strong> Flammability, reactivity with acids/bases/O<sub>2</sub>, acidity/basicity (H<sup>+</sup> transfer), chemical stability (resistance to hydrolysis, oxidation, photolysis).</li>
+                    <li><strong>Clinical Example (Aspirin Hydrolysis):</strong><br>
+                      <code class="text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200 block mt-1">C<sub>9</sub>H<sub>8</sub>O<sub>4</sub> + H<sub>2</sub>O &rarr; C<sub>7</sub>H<sub>6</sub>O<sub>3</sub> (salicylic acid) + CH<sub>3</sub>COOH (acetic acid)</code>
+                      An old bottle of aspirin smelling of vinegar indicates chemical decomposition!
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 2.4 -->
+            <div>
+              <h3 class="text-lg font-bold text-[#1B365D] mb-2">2.4 Classification of Matter: APIs vs. Formulations</h3>
+              <p class="text-sm text-slate-600 mb-3">All matter is divided into <strong>Pure Substances</strong> (fixed composition) and <strong>Mixtures</strong> (variable composition):</p>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-xl border-2 border-[#1B365D]/20 p-4 bg-white">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-[#1B365D]">Pure Substance &rarr; API</div>
+                  <h4 class="font-bold text-slate-900 mt-0.5">Active Pharmaceutical Ingredient</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-1.5">Fixed chemical composition; cannot be separated by physical means. Includes <strong>Elements</strong> (O<sub>2</sub>, Fe, C) and <strong>Compounds</strong> (H<sub>2</sub>O, NaCl, Paracetamol C<sub>8</sub>H<sub>9</sub>NO<sub>2</sub>, <em>M</em> = 151.16 g mol<sup>&minus;1</sup>).</p>
+                  <p class="text-xs text-slate-500 mt-2 bg-slate-50 p-2 rounded-lg border border-slate-200">In pharmacopoeial practice, "pure" means within strict specification: e.g., Ph. Eur. paracetamol assay <strong>99.0&ndash;101.0%</strong> (dried substance).</p>
+                </div>
+
+                <div class="rounded-xl border-2 border-[#C59B27]/40 p-4 bg-amber-50/20">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-[#C59B27]">Mixture &rarr; Formulation</div>
+                  <h4 class="font-bold text-slate-900 mt-0.5">Medicine (Dosage Form = API + Excipients)</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-1.5">Almost every medicine dispensed to a patient is a mixture of the API plus functional excipients:</p>
+                  <ul class="text-xs text-slate-700 mt-2 space-y-1 list-disc pl-4">
+                    <li><strong>Tablet Excipients:</strong> Diluent/filler (lactose, microcrystalline cellulose), Binder (povidone), Disintegrant (croscarmellose sodium, starch), Lubricant (magnesium stearate).</li>
+                    <li><strong>Homogeneous Mixture (Single Phase):</strong> 0.9% NaCl injection, simple syrup, clear cough syrup.</li>
+                    <li><strong>Heterogeneous Mixture (Distinct Phases):</strong> Amoxicillin oral suspension, calamine lotion.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            ${renderSafetyCallout(
+              'Dispensing Heterogeneous Mixtures & Moisture-Sensitive Drugs',
+              `<ul class="list-disc pl-5 space-y-1">
+                 <li><strong>"Shake Well Before Use" Auxiliary Label:</strong> Because suspensions (e.g., amoxicillin oral suspension) are <strong>heterogeneous mixtures</strong>, solid API particles settle to the bottom on standing. Failing to shake the bottle causes under-dosing at the top and dangerous over-dosing at the bottom.</li>
+                 <li><strong>Moisture Protection:</strong> Store moisture-sensitive drugs such as aspirin in tightly closed containers with desiccant to prevent chemical hydrolysis into salicylic acid (gastric irritant) and acetic acid.</li>
+               </ul>`
+            )}
+          </article>
+
+          ${renderSelfCheckSection('lesson2', 'Matter, Properties, and Formulations')}
+          ${renderLessonFooterNav('lesson2', 'lesson1', 'lesson3', 'Next: Lesson 3')}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       LESSON 3: SI UNITS, PREFIXES, AND MEDICATION SAFETY
+       ========================================================================= */
+    function renderLesson3View() {
+      const baseUnits = [
+        { qty: 'Time', unit: 'second', sym: 's', rel: 'Dosing intervals and infusion rates (often expressed in min or h)' },
+        { qty: 'Length', unit: 'metre', sym: 'm', rel: 'Particle size (&mu;m), needle gauges, and medical device dimensions' },
+        { qty: 'Mass', unit: 'kilogram', sym: 'kg', rel: 'Patient body weight for mg/kg dosing; g and mg for drug amounts' },
+        { qty: 'Electric current', unit: 'ampere', sym: 'A', rel: 'Electroanalytical methods and electrical medical devices' },
+        { qty: 'Thermodynamic temperature', unit: 'kelvin', sym: 'K', rel: 'Gas laws and thermodynamics (storage is usually stated in &deg;C)' },
+        { qty: 'Amount of substance', unit: 'mole', sym: 'mol', rel: 'Molar concentrations, e.g., electrolytes in mmol/L' },
+        { qty: 'Luminous intensity', unit: 'candela', sym: 'cd', rel: 'Photometry and optical spectroscopy' }
+      ];
+
+      const prefixes = [
+        { prefix: 'mega', sym: 'M', factor: '10<sup>6</sup>', ex: 'Radiopharmaceutical activity, e.g., Tc-99m in MBq' },
+        { prefix: 'kilo', sym: 'k', factor: '10<sup>3</sup>', ex: 'Patient body weight in kg' },
+        { prefix: 'deci', sym: 'd', factor: '10<sup>&minus;1</sup>', ex: 'Blood haemoglobin concentration in g/dL' },
+        { prefix: 'centi', sym: 'c', factor: '10<sup>&minus;2</sup>', ex: 'Patient height in cm (for BSA calculation)' },
+        { prefix: 'milli', sym: 'm', factor: '10<sup>&minus;3</sup>', ex: 'Drug doses in mg; liquid volumes in mL; electrolytes in mmol/L' },
+        { prefix: 'micro', sym: '&mu; (write "mcg")', factor: '10<sup>&minus;6</sup>', ex: 'High-potency doses in mcg (digoxin, fentanyl); particle size in &mu;m' },
+        { prefix: 'nano', sym: 'n', factor: '10<sup>&minus;9</sup>', ex: 'Plasma drug concentrations in ng/mL or nmol/L' },
+        { prefix: 'pico', sym: 'p', factor: '10<sup>&minus;12</sup>', ex: 'Ultra-sensitive hormone assays in pg/mL' }
+      ];
+
+      return `
+        <div>
+          <div class="mb-5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#C59B27]">Module 1 &bull; Lesson 3 of 4</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1B365D] mt-1">SI Units, Prefixes, and Medication Safety</h2>
+            <p class="text-sm text-slate-600 mt-1">The international language of measurement in pharmacy and ISMP rules that prevent fatal dosing errors.</p>
+          </div>
+
+          ${renderLearningObjectives([
+            { verb: 'IDENTIFY', text: 'The seven SI base units, their symbols, and their relevance to pharmacy practice.' },
+            { verb: 'DISTINGUISH', text: 'Between SI derived units (such as degree Celsius, °C) and accepted non-SI units (such as litre, L).' },
+            { verb: 'APPLY', text: 'Essential SI prefixes (pico to mega) and ISMP safe medication writing rules.' }
+          ])}
+
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6 text-slate-700 leading-relaxed text-sm sm:text-base">
+            <!-- Section 3.1 -->
+            <div>
+              <h3 class="text-lg font-bold text-[#1B365D] mb-2">3.1 The Seven SI Base Units (BIPM, 2026)</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mb-3">Since 20 May 2019, every SI base unit is defined by fixing the exact numerical value of a fundamental physical constant (e.g., the kilogram by the Planck constant <em>h</em>, and the mole by the Avogadro constant <em>N</em><sub>A</sub>).</p>
+              <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="bg-[#1B365D] text-white">
+                      <th class="p-3 font-bold">Physical Quantity</th>
+                      <th class="p-3 font-bold">SI Base Unit</th>
+                      <th class="p-3 font-bold">Symbol</th>
+                      <th class="p-3 font-bold">Relevance in Pharmacy</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    ${baseUnits.map((u, i) => `
+                      <tr class="${i % 2 === 0 ? 'bg-white' : 'bg-slate-50'}">
+                        <td class="p-3 font-semibold text-slate-900">${u.qty}</td>
+                        <td class="p-3">${u.unit}</td>
+                        <td class="p-3 font-mono font-bold text-[#1B365D]">${u.sym}</td>
+                        <td class="p-3 text-slate-600">${u.rel}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Section 3.2 -->
+            <div>
+              <h3 class="text-lg font-bold text-[#1B365D] mb-2">3.2 SI Derived Units vs. Accepted Non-SI Units</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+                <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+                  <h4 class="font-bold text-[#1B365D] text-sm uppercase tracking-wider mb-2">SI Derived Units</h4>
+                  <ul class="space-y-1.5 text-xs sm:text-sm">
+                    <li><strong>Volume:</strong> cubic metre (m<sup>3</sup>); note 1 dm<sup>3</sup> = 1 L and 1 cm<sup>3</sup> = 1 mL</li>
+                    <li><strong>Celsius Temperature:</strong> degree Celsius (<strong>&deg;C</strong>), where <em>t</em>/&deg;C = <em>T</em>/K &minus; 273.15</li>
+                    <li><strong>Density:</strong> kg m<sup>&minus;3</sup> (1 g/mL = 1,000 kg/m<sup>3</sup>)</li>
+                    <li><strong>Amount Concentration:</strong> mol m<sup>&minus;3</sup> (usually written mol/L)</li>
+                  </ul>
+                </div>
+                <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+                  <h4 class="font-bold text-[#1B365D] text-sm uppercase tracking-wider mb-2">Accepted Non-SI Units</h4>
+                  <ul class="space-y-1.5 text-xs sm:text-sm">
+                    <li><strong>Litre (L):</strong> 1 L = 1 dm<sup>3</sup> = 10<sup>&minus;3</sup> m<sup>3</sup></li>
+                    <li><strong>Minute (min):</strong> 1 min = 60 s</li>
+                    <li><strong>Hour (h):</strong> 1 h = 3,600 s</li>
+                    <li><strong>Day (d):</strong> 1 d = 86,400 s</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mt-3 p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs sm:text-sm text-[#1B365D]">
+                <strong>Exam Key Point:</strong> The <strong>degree Celsius (&deg;C) IS an SI unit</strong> (an SI derived unit with a special name), and a temperature interval of 1 &deg;C equals 1 K. The <strong>litre (L) is NOT an SI unit</strong>, but is officially accepted for use with the SI.
+              </div>
+            </div>
+
+            <!-- Section 3.3 -->
+            <div>
+              <h3 class="text-lg font-bold text-[#1B365D] mb-2">3.3 Essential SI Prefixes for Pharmacy</h3>
+              <div class="overflow-x-auto rounded-xl border border-slate-200 mt-3">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="bg-[#1B365D] text-white">
+                      <th class="p-3 font-bold">Prefix</th>
+                      <th class="p-3 font-bold">Symbol</th>
+                      <th class="p-3 font-bold">Factor</th>
+                      <th class="p-3 font-bold">Pharmaceutical Example</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    ${prefixes.map((p, i) => `
+                      <tr class="${i % 2 === 0 ? 'bg-white' : 'bg-slate-50'}">
+                        <td class="p-3 font-semibold text-slate-900">${p.prefix}</td>
+                        <td class="p-3 font-mono font-bold text-[#1B365D]">${p.sym}</td>
+                        <td class="p-3 font-mono font-semibold">${p.factor}</td>
+                        <td class="p-3 text-slate-600">${p.ex}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            ${renderSafetyCallout(
+              'ISMP Safe Medication Writing Rules (ISMP, 2024)',
+              `<p>Ambiguous abbreviations and decimal errors cause severe patient harm. Follow these five mandatory rules on every prescription, label, and calculation:</p>
+               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2 text-xs sm:text-sm">
+                 <div class="bg-white/90 p-3 rounded-xl border border-amber-300">
+                   <span class="text-emerald-700 font-bold">✓ Write: <code>mcg</code></span> &nbsp;|&nbsp; <span class="text-rose-700 font-bold">✕ Never: <code>&mu;g</code></span>
+                   <p class="text-xs text-slate-600 mt-1">A handwritten Greek <strong>&mu;</strong> looks like <strong>m</strong>, causing a <strong>1,000-fold overdose</strong>.</p>
+                 </div>
+                 <div class="bg-white/90 p-3 rounded-xl border border-amber-300">
+                   <span class="text-emerald-700 font-bold">✓ Leading zero: <code>0.5 mg</code></span> &nbsp;|&nbsp; <span class="text-rose-700 font-bold">✕ Never: <code>.5 mg</code></span>
+                   <p class="text-xs text-slate-600 mt-1">Prevents a <strong>10-fold overdose</strong> (5 mg) if the decimal point is missed.</p>
+                 </div>
+                 <div class="bg-white/90 p-3 rounded-xl border border-amber-300">
+                   <span class="text-emerald-700 font-bold">✓ No trailing zero: <code>5 mg</code></span> &nbsp;|&nbsp; <span class="text-rose-700 font-bold">✕ Never: <code>5.0 mg</code></span>
+                   <p class="text-xs text-slate-600 mt-1">Prevents a <strong>10-fold overdose</strong> (50 mg) if the decimal point is missed.</p>
+                 </div>
+                 <div class="bg-white/90 p-3 rounded-xl border border-amber-300">
+                   <span class="text-emerald-700 font-bold">✓ Write: <code>mL</code> &amp; <code>5 mg</code></span> &nbsp;|&nbsp; <span class="text-rose-700 font-bold">✕ Never: <code>cc</code> or <code>5mg</code></span>
+                   <p class="text-xs text-slate-600 mt-1">Always use <strong>mL</strong> (never cc) and leave a <strong>space</strong> between number and unit.</p>
+                 </div>
+               </div>`
+            )}
+          </article>
+
+          ${renderSelfCheckSection('lesson3', 'SI Units, Prefixes, and Medication Safety')}
+          ${renderLessonFooterNav('lesson3', 'lesson2', 'lesson4', 'Next: Lesson 4')}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       LESSON 4: PHARMACEUTICAL UNIT CONVERSIONS
+       ========================================================================= */
+    function renderLesson4View() {
+      return `
+        <div>
+          <div class="mb-5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#C59B27]">Module 1 &bull; Lesson 4 of 4</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1B365D] mt-1">Pharmaceutical Unit Conversions</h2>
+            <p class="text-sm text-slate-600 mt-1">Dimensional analysis (unit-factor method) and step-by-step clinical dosing calculations.</p>
+          </div>
+
+          ${renderLearningObjectives([
+            { verb: 'APPLY', text: 'The 4-step dimensional analysis method to cancel unwanted units systematically and verify answer magnitude.' },
+            { verb: 'CALCULATE', text: 'Paediatric weight-based doses, mcg-to-mg conversions, electrolyte concentrations in mmol/L, and storage temperatures in °C, K, and °F.' }
+          ])}
+
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6 text-slate-700 leading-relaxed text-sm sm:text-base">
+            <!-- Section 4.1 -->
+            <div>
+              <h3 class="text-lg font-bold text-[#1B365D] mb-2">4.1 The 4-Step Dimensional Analysis Method</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 my-3">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-xs font-extrabold text-[#1B365D]">STEP 1: IDENTIFY</div>
+                  <p class="text-xs text-slate-600 mt-1">Identify the given quantity and the exact target unit needed.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-xs font-extrabold text-[#1B365D]">STEP 2: CHOOSE</div>
+                  <p class="text-xs text-slate-600 mt-1">Select exact conversion factors (e.g., 1 g = 1,000 mg).</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-xs font-extrabold text-[#1B365D]">STEP 3: MULTIPLY</div>
+                  <p class="text-xs text-slate-600 mt-1">Arrange fractions so unwanted units cancel diagonally.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-xs font-extrabold text-[#1B365D]">STEP 4: CHECK</div>
+                  <p class="text-xs text-slate-600 mt-1">Verify final units and check if the number size is reasonable.</p>
+                </div>
+              </div>
+
+              <!-- Prefix Ladder Banner -->
+              <div class="rounded-xl bg-[#1B365D] text-white p-4 my-4">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#D4AF37] mb-2">Mass Prefix Ladder (Each Step = Factor of 1,000)</div>
+                <div class="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-mono font-bold">
+                  <span class="px-2.5 py-1 rounded bg-white/15">kg</span>
+                  <span class="text-[#D4AF37]">&xrarr; &times;1,000 &xrarr;</span>
+                  <span class="px-2.5 py-1 rounded bg-white/15">g</span>
+                  <span class="text-[#D4AF37]">&xrarr; &times;1,000 &xrarr;</span>
+                  <span class="px-2.5 py-1 rounded bg-white/15">mg</span>
+                  <span class="text-[#D4AF37]">&xrarr; &times;1,000 &xrarr;</span>
+                  <span class="px-2.5 py-1 rounded bg-white/15">mcg (&mu;g)</span>
+                  <span class="text-[#D4AF37]">&xrarr; &times;1,000 &xrarr;</span>
+                  <span class="px-2.5 py-1 rounded bg-white/15">ng</span>
+                </div>
+                <p class="text-xs text-blue-100 text-center mt-2">
+                  <strong>Larger unit &rarr; Smaller unit:</strong> multiply by 1,000. &nbsp;|&nbsp; <strong>Smaller unit &rarr; Larger unit:</strong> divide by 1,000.
+                </p>
+                <div class="mt-3 pt-3 border-t border-white/15 text-center text-xs sm:text-sm">
+                  <strong>Quick Example (Convert 0.25 g to mg):</strong> &nbsp;
+                  <code>0.25 <span class="unit-cancel">g</span> &times; (1,000 mg / 1 <span class="unit-cancel">g</span>) = <strong>250 mg</strong></code>
+                </div>
+              </div>
+            </div>
+
+            <!-- Worked Example 1 -->
+            <div class="rounded-xl border border-slate-200 p-4 sm:p-5 bg-slate-50/70">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#1B365D] bg-amber-100 px-2.5 py-0.5 rounded">Worked Example 1</span>
+              <h4 class="font-bold text-slate-900 text-base mt-1.5">Paediatric Weight-Based Oral Dosing</h4>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                <strong>Given:</strong> Child body weight = <strong>20 kg</strong>; Prescribed: paracetamol <strong>15 mg/kg</strong> per dose; Available: oral suspension <strong>120 mg/5 mL</strong>. Find the dose (mg) and volume to give (mL).
+              </p>
+              <div class="mt-3 space-y-2 text-xs sm:text-sm bg-white p-3.5 rounded-xl border border-slate-200 font-mono">
+                <div><strong>Step 1 (Dose in mg):</strong> 20 <span class="unit-cancel">kg</span> &times; (15 mg / 1 <span class="unit-cancel">kg</span>) = <strong class="text-[#1B365D]">300 mg</strong></div>
+                <div><strong>Step 2 (Volume in mL):</strong> 300 <span class="unit-cancel">mg</span> &times; (5 mL / 120 <span class="unit-cancel">mg</span>) = <strong class="text-[#1B365D]">12.5 mL</strong></div>
+                <div class="font-sans text-xs text-slate-600 pt-1 border-t border-slate-100">
+                  <strong>Step 3 (Reasonableness Check):</strong> 300 mg is 2.5 &times; 120 mg, so 2.5 &times; 5 mL = 12.5 mL. Consistent and measurable!
+                </div>
+              </div>
+            </div>
+
+            <!-- Worked Example 2 -->
+            <div class="rounded-xl border border-slate-200 p-4 sm:p-5 bg-slate-50/70">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#1B365D] bg-amber-100 px-2.5 py-0.5 rounded">Worked Example 2</span>
+              <h4 class="font-bold text-slate-900 text-base mt-1.5">High-Potency Conversions: mcg and mg</h4>
+              <div class="mt-3 space-y-2.5 text-xs sm:text-sm bg-white p-3.5 rounded-xl border border-slate-200 font-mono">
+                <div>
+                  <span class="font-sans font-bold text-slate-800">A. Digoxin tablets labelled 125 micrograms &rarr; mg:</span><br>
+                  125 <span class="unit-cancel">mcg</span> &times; (1 mg / 1,000 <span class="unit-cancel">mcg</span>) = <strong class="text-[#1B365D]">0.125 mg</strong>
+                </div>
+                <div class="pt-2 border-t border-slate-100">
+                  <span class="font-sans font-bold text-slate-800">B. Fentanyl patch releasing 25 mcg/h over 24 h &rarr; mg/day:</span><br>
+                  25 mcg/<span class="unit-cancel">h</span> &times; 24 <span class="unit-cancel">h</span> = 600 mcg; &nbsp; 600 <span class="unit-cancel">mcg</span> &times; (1 mg / 1,000 <span class="unit-cancel">mcg</span>) = <strong class="text-[#1B365D]">0.6 mg per day</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Worked Example 3 -->
+            <div class="rounded-xl border border-slate-200 p-4 sm:p-5 bg-slate-50/70">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#1B365D] bg-amber-100 px-2.5 py-0.5 rounded">Worked Example 3</span>
+              <h4 class="font-bold text-slate-900 text-base mt-1.5">Normal Saline (0.9% w/v NaCl) Concentration in mmol/L</h4>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                <strong>Given:</strong> 0.9% w/v NaCl = <strong>0.9 g solute per 100 mL</strong>; Molar mass <em>M</em>(NaCl) = 22.99 + 35.45 = <strong>58.44 g mol<sup>&minus;1</sup></strong>.
+              </p>
+              <div class="mt-3 space-y-2 text-xs sm:text-sm bg-white p-3.5 rounded-xl border border-slate-200 font-mono">
+                <div><strong>Step 1 (Mass per L):</strong> (0.9 g / 100 <span class="unit-cancel">mL</span>) &times; (1,000 <span class="unit-cancel">mL</span> / 1 L) = <strong>9 g/L</strong></div>
+                <div><strong>Step 2 (Moles per L):</strong> <em>n</em> = 9 <span class="unit-cancel">g</span> &divide; 58.44 <span class="unit-cancel">g</span> mol<sup>&minus;1</sup> = <strong>0.154 mol/L</strong></div>
+                <div><strong>Step 3 (mmol/L):</strong> 0.154 <span class="unit-cancel">mol</span>/L &times; (1,000 mmol / 1 <span class="unit-cancel">mol</span>) = <strong class="text-[#1B365D]">154 mmol/L</strong></div>
+                <div class="font-sans text-xs text-slate-600 pt-1 border-t border-slate-100">
+                  <strong>Step 4 (Ions):</strong> NaCl &rarr; Na<sup>+</sup> + Cl<sup>&minus;</sup> yields <strong>154 mmol/L Na<sup>+</sup></strong> and <strong>154 mmol/L Cl<sup>&minus;</sup></strong>.
+                </div>
+              </div>
+            </div>
+
+            <!-- Worked Example 4 -->
+            <div class="rounded-xl border border-slate-200 p-4 sm:p-5 bg-slate-50/70">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#1B365D] bg-amber-100 px-2.5 py-0.5 rounded">Worked Example 4</span>
+              <h4 class="font-bold text-slate-900 text-base mt-1.5">Pharmaceutical Storage Temperature Conversions</h4>
+              <div class="flex flex-wrap gap-3 my-2 text-xs sm:text-sm font-mono">
+                <span class="bg-white px-3 py-1.5 rounded-lg border border-slate-200 font-bold text-[#1B365D]">T/K = t/&deg;C + 273.15</span>
+                <span class="bg-white px-3 py-1.5 rounded-lg border border-slate-200 font-bold text-[#1B365D]">t/&deg;F = (1.8 &times; t/&deg;C) + 32</span>
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-slate-200 mt-3 bg-white">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="bg-[#1B365D] text-white">
+                      <th class="p-2.5 font-bold">Storage Condition</th>
+                      <th class="p-2.5 font-bold">&deg;C</th>
+                      <th class="p-2.5 font-bold">K</th>
+                      <th class="p-2.5 font-bold">&deg;F</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    <tr>
+                      <td class="p-2.5 font-semibold">Freezer</td>
+                      <td class="p-2.5">&minus;20 &deg;C</td>
+                      <td class="p-2.5">253.15 K</td>
+                      <td class="p-2.5">&minus;4 &deg;F</td>
+                    </tr>
+                    <tr class="bg-slate-50">
+                      <td class="p-2.5 font-semibold">Refrigerator (e.g., Insulin vials)</td>
+                      <td class="p-2.5">2 to 8 &deg;C</td>
+                      <td class="p-2.5">275.15 to 281.15 K</td>
+                      <td class="p-2.5">35.6 to 46.4 &deg;F</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-semibold">Do not store above (Room temp)</td>
+                      <td class="p-2.5">25 &deg;C</td>
+                      <td class="p-2.5">298.15 K</td>
+                      <td class="p-2.5">77 &deg;F</td>
+                    </tr>
+                    <tr class="bg-slate-50">
+                      <td class="p-2.5 font-semibold">Normal Body Temperature</td>
+                      <td class="p-2.5">37 &deg;C</td>
+                      <td class="p-2.5">310.15 K</td>
+                      <td class="p-2.5">98.6 &deg;F</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            ${renderSafetyCallout(
+              'Always Perform a Reasonableness Check After Calculation',
+              `<p>Dimensional analysis prevents inverted conversion factors, while a <strong>clinical reasonableness check</strong> catches decimal shifts:</p>
+               <ul class="list-disc pl-5 space-y-1">
+                 <li>If <strong>125 mcg</strong> of digoxin is mistakenly read or entered as <strong>125 mg</strong>, the patient receives <strong>1,000 times</strong> the intended dose (a potentially fatal cardiac glycoside overdose).</li>
+                 <li>In paediatric oral dosing, always check that the calculated volume is realistic for an oral syringe (e.g., 12.5 mL vs. an impossible 1,250 mL).</li>
+               </ul>`
+            )}
+          </article>
+
+          ${renderSelfCheckSection('lesson4', 'Pharmaceutical Unit Conversions')}
+          ${renderLessonFooterNav('lesson4', 'lesson3', 'exam', 'Proceed to Final Mastery Exam')}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       FINAL GATED MASTERY EXAM (15 QUESTIONS — 80% THRESHOLD)
+       ========================================================================= */
+    function selectExamOption(questionId, optionIndex) {
+      if (state.examSubmitted) return; // Lock choices once submitted until retake
+      state.examAnswers[questionId] = optionIndex;
+      saveState();
+      renderMainContent();
+    }
+
+    function submitFinalExam() {
+      const answeredCount = finalExamQuestions.filter(q => state.examAnswers[q.id] !== undefined).length;
+      if (answeredCount < finalExamQuestions.length) {
+        return;
+      }
+
+      let correctCount = 0;
+      finalExamQuestions.forEach(q => {
+        if (state.examAnswers[q.id] === q.correct) {
+          correctCount++;
+        }
+      });
+
+      const percent = Math.round((correctCount / finalExamQuestions.length) * 100);
+      state.examSubmitted = true;
+      state.examScore = correctCount;
+      state.examPercent = percent;
+
+      if (percent >= 80) {
+        state.module2Unlocked = true;
+      }
+
+      saveState();
+      renderSidebar();
+      renderMainContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function retakeFinalExam() {
+      state.examAnswers = {};
+      state.examSubmitted = false;
+      state.examScore = 0;
+      state.examPercent = 0;
+      saveState();
+      renderSidebar();
+      renderMainContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderExamView() {
+      const answeredCount = finalExamQuestions.filter(q => state.examAnswers[q.id] !== undefined).length;
+      const allAnswered = answeredCount === finalExamQuestions.length;
+      const incompleteLessons = ['lesson1', 'lesson2', 'lesson3', 'lesson4'].filter(lk => !isLessonCompleted(lk));
+
+      // Determine missed lessons if exam was submitted
+      const missedLessonMap = {};
+      if (state.examSubmitted) {
+        finalExamQuestions.forEach(q => {
+          if (state.examAnswers[q.id] !== q.correct) {
+            missedLessonMap[q.lesson] = q.lessonLabel;
+          }
+        });
+      }
+      const missedLessonsList = Object.entries(missedLessonMap);
+
+      return `
+        <div class="space-y-6">
+          <!-- Exam Header Banner -->
+          <div class="bg-[#1B365D] text-white rounded-2xl p-6 shadow-md border-b-4 border-[#C59B27]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#D4AF37]">Summative Gated Assessment</span>
+              <span class="text-xs font-bold bg-[#002D72] px-3 py-1 rounded-full border border-blue-400/30">
+                Passing Score: &ge; 80% (12 / 15)
+              </span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Final Mastery Exam: Module 1</h2>
+            <p class="text-sm text-blue-100 mt-1">
+              Answer all 15 questions covering Foundations of Chemistry, Matter &amp; Formulations, SI Units &amp; ISMP Safety, and Dimensional Analysis. Full worked solutions with unit cancellations are revealed immediately after submission.
+            </p>
+          </div>
+
+          <!-- Pre-Exam Study Readiness Prompt (shown before submission if any lesson is incomplete) -->
+          ${!state.examSubmitted && incompleteLessons.length > 0 ? `
+            <div class="rounded-2xl bg-amber-50 border border-amber-300 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div class="text-xs sm:text-sm text-amber-950">
+                <strong>Study Recommendation:</strong> You still have <strong>${incompleteLessons.length} lesson(s)</strong> with unread content or unanswered self-checks. Reviewing all 4 lessons first maximizes your chance of scoring &ge; 80%.
+              </div>
+              <button onclick="navigateTo('${incompleteLessons[0]}')" class="shrink-0 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition">
+                Review Incomplete Lessons
+              </button>
+            </div>
+          ` : ''}
+
+          <!-- POST-SUBMISSION RESULTS PANEL (PASSED vs FAILED) -->
+          ${state.examSubmitted ? (
+            state.examPercent >= 80 ? `
+              <!-- PASSED >= 80% BADGE & MODULE 2 UNLOCK -->
+              <div class="rounded-2xl bg-gradient-to-br from-emerald-900 via-emerald-800 to-[#1B365D] text-white p-6 sm:p-8 shadow-xl border-2 border-[#D4AF37]">
+                <div class="flex flex-col md:flex-row items-center gap-6">
+                  <!-- Mastery Shield Badge -->
+                  <div class="w-24 h-24 rounded-2xl bg-[#002D72] border-4 border-[#D4AF37] flex flex-col items-center justify-center shrink-0 shadow-lg text-center p-2">
+                    <span class="text-2xl">🎓</span>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D4AF37] mt-1">MASTERED</span>
+                    <span class="text-xs font-bold text-white">${state.examPercent}%</span>
+                  </div>
+
+                  <div class="flex-1 text-center md:text-left">
+                    <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/30 border border-emerald-300/40 text-emerald-200 text-xs font-bold uppercase tracking-wider mb-2">
+                      ✓ Module 1 Passed &bull; Progression Unlocked
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-white">
+                      Congratulations, <span id="certStudentNameDisplay">${state.studentName.trim() || 'Pharmacy Student'}</span>!
+                    </h3>
+                    <p class="text-sm text-emerald-100 mt-1.5 leading-relaxed">
+                      You achieved <strong>${state.examScore} out of 15 (${state.examPercent}%)</strong> on the GEN108 Module 1 Final Mastery Exam (exceeding the 80% Faculty of Pharmacy passing requirement). <strong>Module 2: Atoms, Molecules, and Ions</strong> is now unlocked!
+                    </p>
+
+                    <div class="mt-5 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                      <button onclick="navigateTo('module2')" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#C59B27] to-[#D4AF37] hover:from-[#D4AF37] hover:to-amber-400 text-[#1B365D] font-extrabold text-sm shadow-lg transition transform hover:-translate-y-0.5">
+                        Proceed to Next Course: Module 2 &mdash; Atoms, Molecules, and Ions &rarr;
+                      </button>
+                      <button onclick="retakeFinalExam()" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/25 transition">
+                        Retake Exam for Higher Score
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ` : `
+              <!-- FAILED < 80% REMEDIATION & RETAKE PANEL -->
+              <div class="rounded-2xl bg-rose-50 border-2 border-rose-400 p-6 sm:p-7 shadow-md">
+                <div class="flex items-start gap-3.5">
+                  <div class="w-12 h-12 rounded-xl bg-rose-600 text-white flex items-center justify-center text-xl font-extrabold shrink-0">
+                    🔒
+                  </div>
+                  <div class="flex-1">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-rose-700">Passing Threshold Not Met (Minimum 80% Required)</div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-rose-950 mt-0.5">
+                      Your Score: ${state.examScore} / 15 (${state.examPercent}%)
+                    </h3>
+                    <p class="text-sm text-rose-900 mt-1.5 leading-relaxed">
+                      <strong>Module 2: Atoms, Molecules, and Ions</strong> remains locked until you achieve at least <strong>80% (12/15)</strong>. Review the worked solutions below and revisit the specific lessons where you missed questions:
+                    </p>
+
+                    ${missedLessonsList.length > 0 ? `
+                      <div class="mt-4 bg-white rounded-xl border border-rose-200 p-4">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-[#1B365D] mb-2.5">Recommended Remediation Plan (Lessons to Review):</div>
+                        <div class="flex flex-wrap gap-2">
+                          ${missedLessonsList.map(([lKey, lLabel]) => `
+                            <button onclick="navigateTo('${lKey}')" class="px-3.5 py-2 rounded-xl bg-[#1B365D] hover:bg-[#002D72] text-white text-xs font-bold transition">
+                              Review ${lLabel} &rarr;
+                            </button>
+                          `).join('')}
+                        </div>
+                      </div>
+                    ` : ''}
+
+                    <div class="mt-5">
+                      <button onclick="retakeFinalExam()" class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition">
+                        ↻ Retake Final Mastery Exam
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `
+          ) : ''}
+
+          <!-- QUESTION NAVIGATOR BAR -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Exam Progress Navigator</span>
+              <span class="text-xs font-bold text-[#1B365D]">${answeredCount} of 15 Questions Answered</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${finalExamQuestions.map((q, idx) => {
+                const ans = state.examAnswers[q.id];
+                const isAns = ans !== undefined;
+                let pillClass = isAns ? 'bg-[#1B365D] text-white border-[#1B365D]' : 'bg-slate-100 text-slate-600 border-slate-300';
+                if (state.examSubmitted) {
+                  pillClass = ans === q.correct
+                    ? 'bg-emerald-600 text-white border-emerald-600'
+                    : 'bg-rose-600 text-white border-rose-600';
+                }
+                return `
+                  <a href="#exam_q_${idx + 1}" class="w-8 h-8 rounded-lg border text-xs font-bold flex items-center justify-center transition hover:opacity-80 ${pillClass}">
+                    ${idx + 1}
+                  </a>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- 15 EXAM QUESTIONS LIST -->
+          <div class="space-y-5">
+            ${finalExamQuestions.map((q, idx) => {
+              const selected = state.examAnswers[q.id];
+              const isCorrect = state.examSubmitted && selected === q.correct;
+
+              return `
+                <div id="exam_q_${idx + 1}" class="bg-white rounded-2xl border ${state.examSubmitted ? (isCorrect ? 'border-emerald-400' : 'border-rose-400') : 'border-slate-200'} p-5 sm:p-6 shadow-sm scroll-mt-24">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded-md bg-[#1B365D] text-[#D4AF37] text-xs font-extrabold">Q${idx + 1}</span>
+                      <span class="text-xs font-semibold text-slate-500">${q.lessonLabel} &bull; ${q.category}</span>
+                    </div>
+                    ${state.examSubmitted ? `
+                      <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                        ${isCorrect ? '✓ Correct (+1)' : '✕ Incorrect (0)'}
+                      </span>
+                    ` : ''}
+                  </div>
+
+                  <p class="text-sm sm:text-base font-bold text-slate-900 mb-4">${q.question}</p>
+
+                  <div class="space-y-2.5">
+                    ${q.options.map((opt, optIdx) => {
+                      let style = 'bg-slate-50/70 border-slate-300 text-slate-800 hover:border-[#1B365D] hover:bg-blue-50/40';
+                      if (!state.examSubmitted && selected === optIdx) {
+                        style = 'bg-blue-50 border-[#1B365D] text-[#1B365D] font-semibold ring-2 ring-[#1B365D]/30';
+                      } else if (state.examSubmitted) {
+                        if (optIdx === q.correct) {
+                          style = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold ring-1 ring-emerald-500';
+                        } else if (optIdx === selected && optIdx !== q.correct) {
+                          style = 'bg-rose-50 border-rose-500 text-rose-950 font-semibold ring-1 ring-rose-500';
+                        } else {
+                          style = 'bg-white border-slate-200 text-slate-500';
+                        }
+                      }
+
+                      return `
+                        <button onclick="selectExamOption('${q.id}', ${optIdx})"
+                                ${state.examSubmitted ? 'disabled' : ''}
+                                class="w-full text-left p-3.5 rounded-xl border text-sm transition flex items-start gap-3 ${style} ${state.examSubmitted ? 'cursor-default' : 'cursor-pointer'}">
+                          <span class="w-6 h-6 rounded-lg border flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${
+                            state.examSubmitted && optIdx === q.correct
+                              ? 'bg-emerald-600 text-white border-emerald-600'
+                              : state.examSubmitted && optIdx === selected
+                                ? 'bg-rose-600 text-white border-rose-600'
+                                : !state.examSubmitted && selected === optIdx
+                                  ? 'bg-[#1B365D] text-white border-[#1B365D]'
+                                  : 'bg-white text-slate-700 border-slate-300'
+                          }">
+                            ${String.fromCharCode(65 + optIdx)}
+                          </span>
+                          <span class="flex-1">${opt}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  <!-- WORKED SOLUTION (REVEALED ONLY AFTER SUBMISSION) -->
+                  ${state.examSubmitted ? `
+                    <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                      <div class="text-xs font-extrabold uppercase tracking-wider text-[#1B365D] mb-1">Worked Solution &amp; Unit Cancellation</div>
+                      <div>${q.solution}</div>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- SUBMIT EXAM ACTION BAR -->
+          ${!state.examSubmitted ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="text-xs sm:text-sm text-slate-600">
+                ${allAnswered
+                  ? '<span class="text-emerald-700 font-bold">✓ All 15 questions answered.</span> Ready to submit for grading!'
+                  : `Please answer all 15 questions before submitting (<strong>${15 - answeredCount} remaining</strong>).`}
+              </div>
+              <button onclick="submitFinalExam()"
+                      ${!allAnswered ? 'disabled' : ''}
+                      class="w-full sm:w-auto px-6 py-3.5 rounded-xl font-extrabold text-sm transition shadow-sm ${
+                        allAnswered
+                          ? 'bg-[#1B365D] hover:bg-[#002D72] text-white cursor-pointer'
+                          : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                      }">
+                Submit Final Exam for Grading
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       MODULE 2: UNLOCKED COURSE LAUNCH VIEW
+       ========================================================================= */
+    function renderModule2View() {
+      return `
+        <div class="space-y-6">
+          <div class="bg-gradient-to-br from-[#002D72] via-[#1B365D] to-emerald-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl border-b-4 border-[#D4AF37]">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-200 text-xs font-bold uppercase tracking-wider mb-3">
+              🔓 Unlocked &bull; Prerequisite Completed (${state.examPercent}%)
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Module 2: Atoms, Molecules, and Ions
+            </h2>
+            <p class="text-blue-100 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+              Welcome to the next module of <strong>GEN108 General Chemistry</strong> at the Faculty of Pharmacy, University of Puthisastra! Having mastered chemical foundations, classification of APIs vs. formulations, SI units, and dimensional analysis, you are ready to explore subatomic structure and chemical nomenclature.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <h3 class="text-lg font-bold text-[#1B365D]">Module 2 Preview &amp; Upcoming Topics (CLO 1 &amp; CLO 4)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-[#1B365D]">1. Atomic Theory &amp; Subatomic Particles</div>
+                <p class="text-xs text-slate-600 mt-1">Protons, neutrons, electrons, atomic number (<em>Z</em>), mass number (<em>A</em>), and pharmaceutical radioisotopes (e.g., Tc-99m).</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-[#1B365D]">2. The Periodic Table in Pharmacy</div>
+                <p class="text-xs text-slate-600 mt-1">Metals, nonmetals, metalloids, physiological electrolyte ions (Na<sup>+</sup>, K<sup>+</sup>, Ca<sup>2+</sup>, Mg<sup>2+</sup>, Cl<sup>&minus;</sup>), and trace elements.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-[#1B365D]">3. Molecules, Ions &amp; Chemical Formulas</div>
+                <p class="text-xs text-slate-600 mt-1">Molecular vs. ionic compounds, polyatomic ions (SO<sub>4</sub><sup>2&minus;</sup>, HCO<sub>3</sub><sup>&minus;</sup>, PO<sub>4</sub><sup>3&minus;</sup>), and hydrated pharmaceutical salts.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-[#1B365D]">4. Pharmaceutical Nomenclature</div>
+                <p class="text-xs text-slate-600 mt-1">Naming inorganic salts, acids, bases, and matching chemical formulas to pharmacopoeial monograph titles.</p>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <button onclick="navigateTo('overview')" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">
+                &larr; Return to Module 1 Overview
+              </button>
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl">
+                ✓ Module 1 Mastery Verified (${state.examScore}/15 &bull; ${state.examPercent}%)
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       MAIN CONTENT DISPATCHER & RESET MODAL HANDLERS
+       ========================================================================= */
+    function renderMainContent() {
+      const container = document.getElementById('mainContentArea');
+      container.classList.remove('fade-in');
+      void container.offsetWidth; // trigger reflow for smooth animation
+      container.classList.add('fade-in');
+
+      switch (state.currentView) {
+        case 'lesson1':
+          container.innerHTML = renderLesson1View();
+          break;
+        case 'lesson2':
+          container.innerHTML = renderLesson2View();
+          break;
+        case 'lesson3':
+          container.innerHTML = renderLesson3View();
+          break;
+        case 'lesson4':
+          container.innerHTML = renderLesson4View();
+          break;
+        case 'exam':
+          container.innerHTML = renderExamView();
+          break;
+        case 'module2':
+          container.innerHTML = state.module2Unlocked ? renderModule2View() : renderOverviewView();
+          break;
+        case 'overview':
+        default:
+          container.innerHTML = renderOverviewView();
+          break;
+      }
+    }
+
+    function confirmResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function executeResetProgress() {
+      state = JSON.parse(JSON.stringify(defaultState));
+      saveState();
+      closeResetModal();
+      renderSidebar();
+      renderMainContent();
+    }
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSidebar();
+      renderMainContent();
+    });
+  </script>
+</body>
+</html>
