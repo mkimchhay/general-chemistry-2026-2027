@@ -2804,7 +2804,7 @@
                     </p>
 
                     <div class="mt-5 flex flex-wrap items-center justify-center md:justify-start gap-3">
-                      <button onclick="navigateTo('module2')" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#E3CF84] to-amber-400 hover:from-amber-300 hover:to-amber-400 text-[#24318A] font-extrabold text-sm shadow-lg transition transform hover:-translate-y-0.5">
+                      <button onclick="window.location.href='unit-2.html'" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#E3CF84] to-amber-400 hover:from-amber-300 hover:to-amber-400 text-[#24318A] font-extrabold text-sm shadow-lg transition transform hover:-translate-y-0.5">
                         Proceed to Module 2: Atoms, Molecules, and Ions &rarr;
                       </button>
                       <button onclick="openCertificate()" class="px-4 py-3 rounded-xl bg-white text-[#24318A] hover:bg-amber-50 text-xs font-extrabold transition">
@@ -2988,6 +2988,9 @@
             <p class="text-blue-100 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
               Congratulations, <strong>${state.studentName.trim() || 'Pharmacy Student'}</strong>! You have unlocked the next module of <strong>GEN108 General Chemistry</strong> at the Faculty of Pharmacy, University of Puthisastra.
             </p>
+            <a href="unit-2.html" class="inline-flex items-center gap-2 mt-5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#E3CF84] to-amber-400 hover:from-amber-300 hover:to-amber-400 text-[#24318A] font-extrabold text-sm shadow-lg transition transform hover:-translate-y-0.5">
+              ▶ Start Module 2: Atoms, Molecules, and Ions &rarr;
+            </a>
           </div>
 
           <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
@@ -3016,6 +3019,7 @@
                 &larr; Return to Module 1 Home
               </button>
               <button onclick="openCertificate()" class="px-4 py-2.5 rounded-xl bg-[#24318A] hover:bg-[#1A256E] text-[#E3CF84] text-sm font-extrabold transition">🏅 View Certificate</button>
+              <a href="unit-2.html" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold transition">Open Module 2 &rarr;</a>
               <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl">
                 ✓ Module 1 Mastery Verified (${state.examScore}/15 &bull; ${state.examPercent}%)
               </span>
